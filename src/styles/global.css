@@ -1,0 +1,229 @@
+/* Global layer of the finalized design (Stackroost Website.html): tokens, fonts, base rules. */
+@import '@fontsource-variable/outfit';
+@import '@fontsource/geist-mono/400.css';
+@import '@fontsource/geist-mono/500.css';
+
+:root {
+  --background: #141215;
+  --foreground: #f4f1ec;
+  --muted-foreground: #a8a3a0;
+  --ember: #ff7a2f;
+  --ember-text: #ff8a47;
+  --success: #5be08f;
+  --destructive: #ff5a5f;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #141215;
+  -webkit-font-smoothing: antialiased;
+}
+a {
+  color: #ff8a47;
+  text-decoration: none;
+}
+a:hover {
+  color: #ffa770;
+}
+:focus-visible {
+  outline: 2px solid #ff7a2f;
+  outline-offset: 2px;
+}
+.glass {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+.mono {
+  font-family: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.navlinks a {
+  color: #a8a3a0;
+}
+.navlinks a:hover {
+  color: #f4f1ec;
+}
+.side a {
+  color: #a8a3a0;
+}
+.side a:hover {
+  color: #f4f1ec;
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: default !important;
+}
+@media (max-width: 760px) {
+  .navlinks {
+    display: none !important;
+  }
+  .hide-sm {
+    display: none !important;
+  }
+}
+
+/* Controls used by the interactive pages (pricing, account), as designed. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 9999px;
+  border: 1px solid transparent;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btn-lg {
+  height: 48px;
+  font-size: 16px;
+}
+.btn-light,
+.btn-light:hover {
+  background: #f4f1ec;
+  color: #141215;
+}
+.btn-dark,
+.btn-dark:hover {
+  background: #0c0c0e;
+  color: #ffffff;
+}
+.btn-outline,
+.btn-outline:hover {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #f4f1ec;
+}
+.btn-outline:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+.btn-danger,
+.btn-danger:hover {
+  background: transparent;
+  border-color: #ff5a5f;
+  color: #ff5a5f;
+}
+.btn-quiet {
+  background: rgba(255, 255, 255, 0.08);
+  color: #f4f1ec;
+}
+.badge {
+  padding: 4px 10px;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 500;
+}
+.badge-success {
+  background: rgba(91, 224, 143, 0.14);
+  color: #5be08f;
+}
+.badge-warning {
+  background: rgba(255, 122, 47, 0.16);
+  color: #ff8a47;
+}
+.badge-muted {
+  background: rgba(255, 255, 255, 0.08);
+  color: #a8a3a0;
+}
+.badge-danger {
+  background: rgba(255, 90, 95, 0.14);
+  color: #ff5a5f;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+dialog.sheet {
+  width: min(480px, calc(100vw - 32px));
+  padding: 28px;
+  border-radius: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: #1d1a1e;
+  color: #f4f1ec;
+  font-family: 'Outfit Variable', Outfit, ui-sans-serif, system-ui, sans-serif;
+}
+dialog.sheet::backdrop {
+  background: rgba(10, 9, 11, 0.7);
+  backdrop-filter: blur(4px);
+}
+.field {
+  width: 100%;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  color: #f4f1ec;
+  font-family: inherit;
+  font-size: 15px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+.skip-link:focus {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 100;
+  width: auto;
+  height: auto;
+  clip: auto;
+  padding: 10px 16px;
+  border-radius: 9999px;
+  background: #f4f1ec;
+  color: #141215;
+}
+
+/* Shared site footer (dark canvas + light paper sign-in) */
+.site-footer .flinks a {
+  font-size: 15px;
+}
+.site-footer .flinks a:hover {
+  opacity: 0.6;
+}
+.site-footer .flegal a {
+  font-size: 13px;
+}
+.site-footer-dark .flinks a,
+.site-footer-dark .flinks a:hover {
+  color: #f4f1ec;
+}
+.site-footer-dark .flegal a {
+  color: #a8a3a0;
+}
+.site-footer-dark .flegal a:hover {
+  color: #f4f1ec;
+}
+.site-footer-dark .round-link:hover {
+  background: rgba(244, 241, 236, 0.08);
+  border-color: rgba(244, 241, 236, 0.55) !important;
+}
+.site-footer-light .flinks a,
+.site-footer-light .flinks a:hover {
+  color: #141215;
+}
+.site-footer-light .flegal a {
+  color: #6e6862;
+}
+.site-footer-light .flegal a:hover {
+  color: #141215;
+}
+.site-footer-light .round-link:hover {
+  background: rgba(20, 18, 21, 0.06);
+}

@@ -1,0 +1,139 @@
+/* Sign-in page (design: SignIn.dc.html): light paper theme, scoped to .signin. */
+@import '@fontsource/instrument-serif/400-italic.css';
+
+.signin {
+  position: relative;
+  overflow: hidden;
+  min-height: 100vh;
+  font-family: 'Outfit Variable', Outfit, ui-sans-serif, system-ui, sans-serif;
+  color: #141215;
+  background-color: #ede9e0;
+  color-scheme: light;
+}
+.signin a {
+  color: #141215;
+}
+.signin a:hover {
+  color: #141215;
+}
+.signin :focus-visible {
+  outline: 2px solid #e2600f;
+  outline-offset: 3px;
+}
+.signin .serif {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-weight: 400;
+}
+.signin .ink-link {
+  border-bottom: 1px solid rgba(20, 18, 21, 0.35);
+  padding-bottom: 1px;
+}
+.signin .ink-link:hover {
+  border-color: #141215;
+}
+.signin .muted-link {
+  color: #6e6862;
+}
+.signin .muted-link:hover {
+  color: #141215;
+}
+.signin .gbtn {
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.signin .gbtn:hover {
+  transform: translateY(-1px);
+  box-shadow: 6px 6px 0 #141215;
+}
+.signin .pbtn {
+  transition: background 0.2s;
+}
+.signin .pbtn:hover:not(:disabled) {
+  background: #2a2629;
+}
+.signin .field {
+  height: 48px;
+  padding: 0 2px;
+  border: none;
+  border-bottom: 1.5px solid rgba(20, 18, 21, 0.3);
+  border-radius: 0;
+  background: transparent;
+  font-family: inherit;
+  font-size: 18px;
+  color: #141215;
+  transition: border-color 0.2s;
+}
+.signin .field:focus {
+  outline: none;
+  border-bottom-color: #141215;
+}
+.signin .field[aria-invalid='true'] {
+  border-bottom-color: #b3261e;
+}
+
+/* the rider gallops; ink flecks fly off behind it */
+@keyframes signin-gallop {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate(-4px, -14px) rotate(-1.2deg);
+  }
+  50% {
+    transform: translate(0, -4px) rotate(0.4deg);
+  }
+  75% {
+    transform: translate(3px, -12px) rotate(-0.6deg);
+  }
+}
+.signin .rider {
+  animation: signin-gallop 1.9s ease-in-out infinite;
+  transform-origin: 50% 80%;
+}
+@keyframes signin-fleck {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate(var(--dx), var(--dy)) scale(0.4);
+    opacity: 0;
+  }
+}
+.signin .fleck {
+  position: absolute;
+  border-radius: 50%;
+  background: #141215;
+  animation: signin-fleck var(--t) ease-out infinite;
+  animation-delay: var(--dl);
+}
+@media (prefers-reduced-motion: reduce) {
+  .signin .rider,
+  .signin .fleck {
+    animation: none;
+  }
+}
+@media (max-width: 900px) {
+  .signin .art {
+    display: none !important;
+  }
+}
+@media (max-width: 560px) {
+  .signin .topnav .hide-xs {
+    display: none;
+  }
+  .signin h1.hero-title {
+    font-size: 60px !important;
+  }
+  .signin h1.hero-title .serif {
+    font-size: 70px !important;
+  }
+  .signin .brush-under {
+    top: 124px !important;
+  }
+}

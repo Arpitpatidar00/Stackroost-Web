@@ -1,0 +1,94 @@
+/* Generated from Features.dc.html by scripts/import-design.mjs: do not edit. */
+.page-features .grp {
+  max-width:1200px;margin:0 auto;padding:0 24px 88px;scroll-margin-top:80px
+}
+.page-features .g-head {
+  display:flex;flex-wrap:wrap;gap:16px 28px;align-items:flex-start;padding-top:28px;margin-bottom:28px;border-top:1px solid rgba(255,255,255,0.08)
+}
+.page-features .g-num {
+  font-size:14px;color:#FF8A47;padding-top:12px;width:40px
+}
+.page-features .g-h {
+  margin:0;font-size:clamp(34px,4.5vw,52px);line-height:1.04;font-weight:600;letter-spacing:-0.03em
+}
+.page-features .g-p {
+  margin:0;font-size:18px;line-height:1.5;color:#A8A3A0;max-width:620px
+}
+.page-features .bento {
+  display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px
+}
+.page-features .s2 {
+  grid-column:span 2
+}
+.page-features .s3 {
+  grid-column:span 3
+}
+.page-features .s4 {
+  grid-column:span 4
+}
+.page-features .s6 {
+  grid-column:span 6
+}
+.page-features .tile {
+  border-radius:28px;padding:22px;display:flex;flex-direction:column;gap:10px;min-width:0;scroll-margin-top:90px
+}
+.page-features .tile.ember {
+  background:#FF7A2F;color:#1A0F08;border:none
+}
+.page-features .tile.ember .t-p,
+.page-features .tile.ember .feats span {
+  color:#3A1B08
+}
+.page-features .tile.ember .t-ico {
+  background:rgba(26,15,8,0.12);color:#1A0F08
+}
+.page-features .tile.ember .t-name {
+  color:#1A0F08
+}
+.page-features .tile.ember .feats span {
+  background:rgba(26,15,8,0.10);border-color:transparent
+}
+.page-features .t-top {
+  display:flex;align-items:center;gap:10px
+}
+.page-features .t-ico {
+  width:30px;height:30px;border-radius:9px;background:rgba(255,122,47,0.14);color:#FF8A47;display:flex;align-items:center;justify-content:center;flex-shrink:0
+}
+.page-features .t-name {
+  font-size:13px;font-weight:500;color:#FF8A47
+}
+.page-features .t-h {
+  margin:0;font-size:22px;line-height:1.15;font-weight:600;letter-spacing:-0.02em
+}
+.page-features .t-p {
+  margin:0;font-size:14px;line-height:1.5;color:#A8A3A0
+}
+.page-features .t-ui {
+  margin-top:auto;padding-top:6px
+}
+.page-features .feats {
+  display:flex;flex-wrap:wrap;gap:6px
+}
+.page-features .feats span {
+  font-size:11px;padding:4px 9px;border-radius:9999px;color:#A8A3A0;border:0.5px solid rgba(255,255,255,0.14)
+}
+.page-features .r {
+  display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;min-width:0;flex-wrap:wrap
+}
+.page-features .chk {
+  width:14px;height:14px;border-radius:9999px;background:#FF7A2F;flex-shrink:0
+}
+.page-features .chk.off {
+  background:transparent;border:1.5px solid rgba(255,255,255,0.3)
+}
+.page-features .jump {
+  display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 18px;border-radius:9999px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.10);color:#F4F1EC;font-size:15px
+}
+.page-features .jump:hover {
+  background:rgba(255,255,255,0.11);color:#F4F1EC
+}
+@media (max-width:900px) {
+.page-features .bento>* {
+  grid-column:span 6 !important
+}
+}

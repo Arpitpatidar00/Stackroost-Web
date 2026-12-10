@@ -1,0 +1,224 @@
+/* Shared classes of the Pricing and Account artboards (Pricing.dc.html, Account.dc.html), scoped to `.app-page`. */
+.app-page .wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+.app-page .eb {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 500;
+  color: #ff8a47;
+}
+.app-page .h2 {
+  margin: 0;
+  font-size: clamp(34px, 4.5vw, 52px);
+  line-height: 1.04;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+.app-page .lead {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.55;
+  color: #a8a3a0;
+}
+.app-page .glass {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.app-page .card {
+  border-radius: 28px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+.app-page .ct {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.app-page .sub {
+  font-size: 13px;
+  color: #a8a3a0;
+}
+.app-page .pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 20px;
+  border-radius: 9999px;
+  border: 1px solid transparent;
+  background: transparent;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.app-page .p-ink,
+.app-page .p-ink:hover {
+  background: #f4f1ec;
+  color: #141215;
+}
+.app-page .p-dark,
+.app-page .p-dark:hover {
+  background: #141215;
+  color: #f4f1ec;
+}
+.app-page .p-line,
+.app-page .p-line:hover {
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #f4f1ec;
+}
+.app-page .p-line:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+.app-page .p-frost,
+.app-page .p-frost:hover {
+  background: rgba(255, 255, 255, 0.55);
+  border: 0.5px solid rgba(20, 18, 21, 0.15);
+  color: #141215;
+}
+.app-page .p-danger,
+.app-page .p-danger:hover {
+  border-color: #ff5a5f;
+  color: #ff5a5f;
+}
+.app-page .mchip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 32px;
+  padding: 0 12px 0 6px;
+  border-radius: 9999px;
+  font-size: 13px;
+  font-weight: 500;
+  background: rgba(255, 255, 255, 0.06);
+  border: 0.5px solid rgba(255, 255, 255, 0.12);
+  color: #f4f1ec;
+}
+.app-page .mchip i {
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 122, 47, 0.16);
+  color: #ff8a47;
+  font-style: normal;
+}
+.app-page .r {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.04);
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.app-page .tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  text-align: left;
+}
+.app-page .tbl th,
+.app-page .tbl td {
+  padding: 14px 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+.app-page .tbl thead th {
+  font-size: 13px;
+  font-weight: 500;
+  color: #a8a3a0;
+}
+.app-page .tbl tr:last-child td,
+.app-page .tbl tr:last-child th {
+  border-bottom: none;
+}
+.app-page .yes {
+  color: #5be08f;
+}
+.app-page .no {
+  color: rgba(168, 163, 160, 0.5);
+}
+.app-page details.q {
+  border-radius: 22px;
+  padding: 20px 22px;
+}
+.app-page details.q summary {
+  font-size: 17px;
+  font-weight: 500;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.app-page details.q summary::-webkit-details-marker {
+  display: none;
+}
+.app-page details.q summary::after {
+  content: '+';
+  color: #ff8a47;
+  font-size: 20px;
+  line-height: 1;
+}
+.app-page details.q[open] summary::after {
+  content: '–';
+}
+.app-page details.q p {
+  margin: 12px 0 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: #a8a3a0;
+}
+.app-page .side a,
+.app-page .side button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 16px;
+  border-radius: 9999px;
+  border: none;
+  background: transparent;
+  color: #a8a3a0;
+  font-family: inherit;
+  font-size: 15px;
+  text-align: left;
+  cursor: pointer;
+}
+.app-page .side a:hover,
+.app-page .side button:hover {
+  color: #f4f1ec;
+  background: rgba(255, 255, 255, 0.06);
+}
+.app-page .side a[aria-current='true'] {
+  background: rgba(255, 255, 255, 0.1);
+  color: #f4f1ec;
+}
+/* The account sidebar becomes a row of chips on narrow screens. */
+@media (max-width: 760px) {
+  .app-page .side {
+    max-width: none !important;
+    flex-direction: row !important;
+    flex-wrap: wrap;
+  }
+  .app-page .side .side-rule {
+    display: none;
+  }
+}
+/* Macs / licence sit side by side at 300px+, so phones scroll inside the billing table instead. */
+.app-page .scroll-x {
+  overflow-x: auto;
+}
