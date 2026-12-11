@@ -1,16 +1,16 @@
-/** Build-time configuration (NEXT_PUBLIC_* in .env). Unset product facts are hidden, never invented. */
+/** Build-time configuration (NEXT_PUBLIC_* in .env or CI). Unset or empty values fall back or are hidden, never invented. */
 export const config = {
-  apiUrl: (process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4000').replace(/\/$/, ''),
+  apiUrl: (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000').replace(/\/$/, ''),
   downloadUrl:
-    process.env.NEXT_PUBLIC_DOWNLOAD_URL ??
+    process.env.NEXT_PUBLIC_DOWNLOAD_URL ||
     'https://github.com/Arpitpatidar00/Stackroost/releases/latest',
-  company: process.env.NEXT_PUBLIC_COMPANY_NAME ?? 'Stackroost',
+  company: process.env.NEXT_PUBLIC_COMPANY_NAME || 'Stackroost',
   /** Support reply time in working days; the promise is omitted when unset. */
   supportDays: process.env.NEXT_PUBLIC_SUPPORT_DAYS ?? '',
   /** Size of the .dmg in MB; omitted when unset. */
   dmgSizeMb: process.env.NEXT_PUBLIC_DMG_SIZE_MB ?? '',
   /** The current build is arm64-only; set "Apple silicon and Intel" once a universal build ships. */
-  supportedMacs: process.env.NEXT_PUBLIC_SUPPORTED_MACS ?? 'Apple silicon',
+  supportedMacs: process.env.NEXT_PUBLIC_SUPPORTED_MACS || 'Apple silicon',
   /** Latest app version, e.g. "0.2.0"; omitted when unset. */
   appVersion: process.env.NEXT_PUBLIC_APP_VERSION ?? '',
 };

@@ -1,5 +1,6 @@
 node_modules
 .next
+.next-e2e
 out
 dist
 test-results
@@ -8,3 +9,6 @@ playwright-report
 .env.local
 next-env.d.ts
 *.tsbuildinfo
+
+# Wrangler local state
+.wrangler/

@@ -45,10 +45,10 @@ export function AccountPage({ session: providedSession }: { session?: Session })
   const session = providedSession ?? fallbackSession;
   if (session.state === 'loading') return <Centered>Loading your account…</Centered>;
   if (session.state === 'anonymous') return <SignInRedirect />;
-  return <AccountView />;
+  return <AccountView isAdmin={session.me.role === 'admin'} />;
 }
 
-function AccountView() {
+function AccountView({ isAdmin }: { isAdmin: boolean }) {
   const [overview, setOverview] = useState<AccountOverview | null>(null);
   const [catalogue, setCatalogue] = useState<Catalogue | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -261,6 +261,12 @@ function AccountView() {
             <Icon svg={ICONS.key} size={16} />
             Licence key
           </a>
+          {isAdmin && (
+            <Link href="/admin">
+              <Icon svg={ICONS.lock} size={16} />
+              Admin
+            </Link>
+          )}
           <div
             className="side-rule"
             style={{ height: 1, background: 'rgba(255,255,255,0.08)', margin: '6px 8px' }}

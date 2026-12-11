@@ -1,9 +1,10 @@
 'use client';
 
 import Link from 'next/link';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { Suspense, useEffect, useRef, useState, type CSSProperties, type FormEvent, type ReactNode } from 'react';
 import { Footer } from '../components/Footer';
+import { Header } from '../components/Header';
 import { ApiError, api, safeReturnTo, signInUrl } from '../lib/api';
 import { useSession, type Session } from '../lib/session';
 import '../styles/signin.css';
@@ -246,11 +247,11 @@ function SignInContent({ providedSession }: { providedSession?: Session }) {
         </div>
         <p style={{ margin: 0, fontSize: 12, color: FAINT }}>
           By continuing you agree to the{' '}
-          <Link href="/#resources" className="ink-link" style={{ color: BODY }}>
+          <Link href="/terms" className="ink-link" style={{ color: BODY }}>
             Terms
           </Link>{' '}
           and{' '}
-          <Link href="/#resources" className="ink-link" style={{ color: BODY }}>
+          <Link href="/privacy" className="ink-link" style={{ color: BODY }}>
             Privacy Policy
           </Link>
           .
@@ -368,6 +369,9 @@ const PILL: CSSProperties = {
 
 /** The design's page: light top bar, the form on the left, the ink rider on the right, the paper footer. */
 function Shell({ children }: { children: ReactNode }) {
+  const path = usePathname() || '/login';
+  const session = useSession();
+
   return (
     <div className="signin">
       <InkFilters />
@@ -386,7 +390,7 @@ function Shell({ children }: { children: ReactNode }) {
       <a href="#main" className="sr-only skip-link">
         Skip to content
       </a>
-      <TopBar />
+      <Header path={path} session={session} theme="light" />
       <main
         id="main"
         style={{
@@ -395,7 +399,7 @@ function Shell({ children }: { children: ReactNode }) {
           display: 'flex',
           flexWrap: 'wrap',
           alignItems: 'stretch',
-          minHeight: 'min(820px, calc(100vh - 100px))',
+          minHeight: 'min(780px, calc(100dvh - 78px))',
           padding: '0 clamp(24px, 4vw, 64px)',
         }}
       >
@@ -405,7 +409,7 @@ function Shell({ children }: { children: ReactNode }) {
             minWidth: 0,
             display: 'flex',
             alignItems: 'center',
-            padding: '24px 0 64px',
+            padding: '12px 0 32px',
           }}
         >
           <div
@@ -413,7 +417,7 @@ function Shell({ children }: { children: ReactNode }) {
               width: 'min(440px, 100%)',
               display: 'flex',
               flexDirection: 'column',
-              gap: 28,
+              gap: 22,
               marginLeft: 'clamp(0px, 4vw, 72px)',
             }}
           >
@@ -424,42 +428,6 @@ function Shell({ children }: { children: ReactNode }) {
       </main>
       <Footer theme="light" />
     </div>
-  );
-}
-
-function TopBar() {
-  return (
-    <header
-      style={{
-        position: 'relative',
-        zIndex: 3,
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        gap: 16,
-        padding: '28px clamp(24px, 4vw, 64px)',
-      }}
-    >
-      <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-        <Mark size={28} />
-        <span style={{ fontSize: 20, fontWeight: 600, letterSpacing: '-0.02em' }}>stackroost</span>
-      </Link>
-      <nav
-        className="topnav"
-        aria-label="Site"
-        style={{ display: 'flex', alignItems: 'center', gap: 28, fontSize: 14 }}
-      >
-        <Link href="/features" className="muted-link hide-xs">
-          Features
-        </Link>
-        <Link href="/pricing" className="muted-link hide-xs">
-          Pricing
-        </Link>
-        <Link href="/" className="ink-link">
-          ← Back to site
-        </Link>
-      </nav>
-    </header>
   );
 }
 
@@ -508,9 +476,10 @@ function Rider() {
         style={{
           position: 'relative',
           mixBlendMode: 'multiply',
-          width: 'min(520px, 90%)',
+          height: 'min(720px, calc(100dvh - 108px))',
+          width: 'auto',
+          maxWidth: '90%',
           aspectRatio: '2 / 3',
-          maxHeight: 800,
         }}
       >
         <img
@@ -706,17 +675,6 @@ function InkFilters() {
           />
         </filter>
       </defs>
-    </svg>
-  );
-}
-
-function Mark({ size }: { size: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 120 120" role="img" aria-label="Stackroost">
-      <rect x="16" y="80" width="88" height="18" rx="9" fill={INK} fillOpacity="0.45" />
-      <rect x="28" y="57" width="64" height="18" rx="9" fill={INK} fillOpacity="0.72" />
-      <rect x="40" y="34" width="40" height="18" rx="9" fill={INK} />
-      <circle cx="60" cy="16" r="8" fill={EMBER} />
     </svg>
   );
 }

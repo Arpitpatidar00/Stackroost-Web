@@ -104,6 +104,12 @@
   background: rgba(255, 255, 255, 0.06);
   border: 0.5px solid rgba(255, 255, 255, 0.12);
   color: #f4f1ec;
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+.app-page a.mchip:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: #f4f1ec;
 }
 .app-page .mchip i {
   width: 22px;

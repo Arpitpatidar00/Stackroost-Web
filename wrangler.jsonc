@@ -1,0 +1,29 @@
+// Cloudflare deployment of the website: the static export in out/ (no Worker code).
+// Deploy with `wrangler deploy --env staging|production` after `next build` — CI does this
+// (.github/workflows/deploy.yml), building each environment with its own API URL.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "stackroost-web-dev",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./out",
+    // /pricing → pricing.html; unknown paths → the site's 404 page.
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+  },
+  "env": {
+    "staging": {
+      "name": "stackroost-web-staging",
+      "routes": [{ "pattern": "staging.stackroost.dev", "custom_domain": true }],
+      "workers_dev": false,
+    },
+    "production": {
+      "name": "stackroost-web",
+      "routes": [
+        { "pattern": "stackroost.dev", "custom_domain": true },
+        { "pattern": "www.stackroost.dev", "custom_domain": true },
+      ],
+      "workers_dev": false,
+    },
+  },
+}
