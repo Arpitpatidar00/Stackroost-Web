@@ -1,0 +1,61 @@
+/* Admin console (/admin): builds on the shared .app-page classes. */
+.app-page .linkish {
+  padding: 0;
+  margin-left: 8px;
+  border: none;
+  background: none;
+  color: #f4f1ec;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.app-page.admin .tbl .linkish {
+  margin-left: 0;
+  text-align: left;
+}
+.app-page.admin .kv {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 10px 24px;
+  margin: 0;
+  font-size: 15px;
+}
+.app-page.admin .kv dt {
+  color: #a8a3a0;
+}
+.app-page.admin .kv dd {
+  margin: 0;
+  min-width: 0;
+}
+.app-page.admin select.field {
+  appearance: auto;
+}
+.app-page.admin .field:disabled {
+  opacity: 0.6;
+}
+.app-page.admin .field[aria-invalid='true'] {
+  border-color: #ff5a5f;
+}
+.app-page.admin .btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.app-page.admin input[type='checkbox'],
+.app-page.admin input[type='radio'] {
+  accent-color: #ff7a2f;
+}
+@media (max-width: 560px) {
+  .app-page.admin .kv {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .app-page.admin .kv dd {
+    margin-bottom: 10px;
+  }
+}
+/* `.r` wraps; in a column that sizes grids at one-column width (tall empty gaps). */
+.app-page.admin form.r,
+.app-page.admin article.r {
+  flex-wrap: nowrap;
+}

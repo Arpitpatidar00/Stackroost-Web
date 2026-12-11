@@ -140,7 +140,7 @@ export function Footer({ theme = 'dark' }: { theme?: 'dark' | 'light' }) {
             whiteSpace: 'nowrap',
           }}
         >
-          stackroost
+          Stackroost
         </span>
       </div>
 
@@ -191,8 +191,8 @@ export function Footer({ theme = 'dark' }: { theme?: 'dark' | 'light' }) {
         className="flegal"
         style={{ display: 'flex', justifyContent: 'center', gap: 32, marginTop: 28 }}
       >
-        <Link href="/#resources">Terms of Use</Link>
-        <Link href="/#resources">Privacy Policy</Link>
+        <Link href="/terms">Terms of Use</Link>
+        <Link href="/privacy">Privacy Policy</Link>
       </div>
       <p style={{ margin: '16px 0 0', textAlign: 'center', fontSize: 13, color: t.faint }}>
         © {new Date().getFullYear()} {config.company} · {versionLine('Stackroost is made for macOS')}

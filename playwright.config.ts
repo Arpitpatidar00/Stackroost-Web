@@ -19,6 +19,6 @@ export default defineConfig({
     command: 'npx next dev --port 3100',
     url: 'http://localhost:3100',
     reuseExistingServer: !process.env.CI,
-    env: { NEXT_PUBLIC_API_URL: 'http://api.test' },
+    env: { NEXT_PUBLIC_API_URL: 'http://api.test', NEXT_DIST_DIR: '.next-e2e' },
   },
 });

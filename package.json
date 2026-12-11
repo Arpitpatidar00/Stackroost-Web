@@ -2,7 +2,7 @@
   "name": "stackroost-web",
   "private": true,
   "version": "0.1.0",
-  "description": "Stackroost website: marketing pages, pricing, Paddle checkout and the account page.",
+  "description": "Stackroost website: marketing pages, pricing, Paddle checkout, account and admin console (static export on Cloudflare).",
   "type": "module",
   "engines": {
     "node": ">=22.12"
@@ -10,10 +10,13 @@
   "scripts": {
     "dev": "next dev --port 3000",
     "build": "next build",
-    "start": "next start --port 3000",
-    "typecheck": "tsc --noEmit",
+    "start": "wrangler dev --port 3000",
+    "typecheck": "tsc --noEmit && tsc -p worker",
     "content": "node scripts/import-design.mjs",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "deploy:staging": "wrangler deploy --env staging",
+    "deploy:production": "wrangler deploy --env production",
+    "test:unit": "node --test \"worker/*.test.ts\""
   },
   "dependencies": {
     "@fontsource-variable/outfit": "^5.3.0",
@@ -28,6 +31,7 @@
     "@types/node": "26.6.12",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
-    "typescript": "^7.0.2"
+    "typescript": "^7.0.2",
+    "wrangler": "^4.173.1"
   }
 }
