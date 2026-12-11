@@ -27,10 +27,10 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: ${{ github.ref_name == 'main' && 'production' || 'staging' }}
-      url: https://${{ github.ref_name == 'main' && 'stackroost-web' || 'stackroost-web-staging' }}.WORKERS_SUBDOMAIN.workers.dev
+      url: https://${{ github.ref_name == 'main' && 'stackroost-web' || 'stackroost-web-staging' }}.arpitpatidarappi01.workers.dev
     env:
       TARGET: ${{ github.ref_name == 'main' && 'production' || 'staging' }}
-      SITE: https://${{ github.ref_name == 'main' && 'stackroost-web' || 'stackroost-web-staging' }}.WORKERS_SUBDOMAIN.workers.dev
+      SITE: https://${{ github.ref_name == 'main' && 'stackroost-web' || 'stackroost-web-staging' }}.arpitpatidarappi01.workers.dev
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       WRANGLER_HIDE_BANNER: 'true'
