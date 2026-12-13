@@ -1,7 +1,9 @@
+import '@fontsource-variable/outfit';
+import '@fontsource/geist-mono/400.css';
+import '@fontsource/geist-mono/500.css';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
-import '../styles/global.css';
-import '../styles/app-pages.css';
+import './globals.css';
 
 export const metadata: Metadata = {
   title: 'Stackroost',

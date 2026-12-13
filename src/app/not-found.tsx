@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { AppShell } from '../components/AppShell';
+import { AppShell } from '@/components/layout/app-shell';
+import { Button } from '@/components/ui/button';
 
 export const metadata: Metadata = {
   title: 'Page not found — Stackroost',
@@ -9,27 +10,14 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <AppShell>
-      <div
-        style={{
-          maxWidth: 640,
-          margin: '0 auto',
-          padding: '140px 24px',
-          textAlign: 'center',
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          gap: 18,
-        }}
-      >
-        <p className="mono" style={{ margin: 0, color: '#A8A3A0' }}>
-          404
-        </p>
-        <h1 style={{ margin: 0, fontSize: 48, fontWeight: 600, letterSpacing: '-0.03em' }}>
+      <div className="mx-auto flex max-w-[640px] flex-col items-center gap-[18px] px-6 py-[140px] text-center">
+        <p className="m-0 font-mono text-muted-foreground">404</p>
+        <h1 className="m-0 text-[48px] font-semibold tracking-[-0.03em]">
           This page doesn’t exist
         </h1>
-        <Link href="/" className="btn btn-light btn-lg">
-          Back to home
-        </Link>
+        <Button asChild size="lg">
+          <Link href="/">Back to home</Link>
+        </Button>
       </div>
     </AppShell>
   );

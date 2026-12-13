@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
-import { AppShell } from '../../components/AppShell';
-import { PricingPage } from '../../views/PricingPage';
+import { AppShell } from '@/components/layout/app-shell';
+import { PricingPage } from '@/features/pricing/pricing-page';
 
 export const metadata: Metadata = {
   title: 'Pricing — Stackroost',

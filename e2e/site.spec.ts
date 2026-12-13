@@ -110,6 +110,38 @@ test.describe('sign in', () => {
     );
   });
 
+  test('keeps an email typed before the page finished loading', async ({ page }) => {
+    let sent: unknown = null;
+    await mockApi(page, {
+      handlers: {
+        'POST /v1/auth/email': (r) => {
+          sent = r.request().postDataJSON();
+          return fail(r, 429, 'RATE_LIMITED', 'Too many sign-in links. Try again in an hour.');
+        },
+      },
+    });
+    // An email typed into the server-rendered field before React takes over the page (a slow
+    // phone, or a slow CI runner) is in the field, but React never saw the keystrokes.
+    await page.addInitScript(() => {
+      new MutationObserver((_, observer) => {
+        const field = document.getElementById('email');
+        if (field instanceof HTMLInputElement) {
+          field.value = 'rider@example.com';
+          observer.disconnect();
+        }
+      }).observe(document, { childList: true, subtree: true });
+    });
+    await page.goto('/login');
+    await page.waitForFunction(() => {
+      const field = document.getElementById('email');
+      return !!field && Object.keys(field).some((k) => k.startsWith('__reactProps'));
+    });
+    await expect(page.getByLabel('Email', { exact: true })).toHaveValue('rider@example.com');
+    await page.getByRole('button', { name: /Email me a sign-in link/ }).click();
+    await expect(pageAlert(page)).toHaveText('Too many sign-in links. Try again in an hour.');
+    expect(sent).toEqual({ email: 'rider@example.com', returnTo: '/account' });
+  });
+
   test('signed in already: goes straight on', async ({ page }) => {
     await mockApi(page, { signedIn: true });
     await page.goto('/login?returnTo=%2Fpricing');

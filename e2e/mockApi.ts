@@ -62,7 +62,15 @@ export const CATALOGUE = {
   license: { maxDevices: 3 },
 };
 
-export const ME = { account: { id: 'acc_1', email: 'dev@example.com', role: 'user' } };
+export const ME = {
+  account: {
+    id: 'acc_1',
+    email: 'dev@example.com',
+    name: 'Arpit Patidar',
+    avatarUrl: null,
+    role: 'user',
+  },
+};
 
 export const SUBSCRIBED = {
   email: 'dev@example.com',
@@ -119,9 +127,11 @@ export const INVOICES = {
   card: { brand: 'visa', last4: '4242' },
 };
 
+export const ADMIN_ME = { account: { ...ME.account, id: 'acc_admin', email: 'admin@example.com', role: 'admin' } };
+
 export const NO_PLAN = { email: 'dev@example.com', plan: null, subscription: null, license: null };
 
-const ok = (route: Route, data: unknown, status = 200) =>
+export const ok = (route: Route, data: unknown, status = 200, meta?: unknown) =>
   route.fulfill({
     status,
     contentType: 'application/json',
@@ -129,7 +139,7 @@ const ok = (route: Route, data: unknown, status = 200) =>
       'access-control-allow-origin': 'http://localhost:3100',
       'access-control-allow-credentials': 'true',
     },
-    body: JSON.stringify({ success: true, data }),
+    body: JSON.stringify(meta === undefined ? { success: true, data } : { success: true, data, meta }),
   });
 
 export const fail = (route: Route, status: number, code: string, message: string) =>
@@ -145,6 +155,8 @@ export const fail = (route: Route, status: number, code: string, message: string
 
 export interface MockOptions {
   signedIn?: boolean;
+  /** `GET /v1/auth/me` when signed in (default ME, a plain user). */
+  me?: unknown;
   account?: unknown;
   /** Extra handlers, matched first: `${METHOD} ${path}` → handler. */
   handlers?: Record<string, (route: Route) => Promise<void>>;
@@ -163,7 +175,7 @@ export async function mockApi(page: Page, opts: MockOptions = {}): Promise<strin
         headers: {
           'access-control-allow-origin': 'http://localhost:3100',
           'access-control-allow-credentials': 'true',
-          'access-control-allow-methods': 'GET,POST,DELETE',
+          'access-control-allow-methods': 'GET,POST,PATCH,PUT,DELETE',
           'access-control-allow-headers': 'content-type',
         },
       });
@@ -175,7 +187,7 @@ export async function mockApi(page: Page, opts: MockOptions = {}): Promise<strin
     if (custom) return custom(route);
     if (key === 'GET /v1/plans') return ok(route, CATALOGUE);
     if (key === 'GET /v1/auth/me')
-      return opts.signedIn ? ok(route, ME) : fail(route, 401, 'UNAUTHENTICATED', 'Sign in first.');
+      return opts.signedIn ? ok(route, opts.me ?? ME) : fail(route, 401, 'UNAUTHENTICATED', 'Sign in first.');
     if (key === 'GET /v1/account') return ok(route, opts.account ?? SUBSCRIBED);
     if (key === 'GET /v1/billing/invoices')
       return ok(route, opts.account === NO_PLAN ? { invoices: [], card: null } : INVOICES);

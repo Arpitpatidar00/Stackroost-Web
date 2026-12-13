@@ -23,7 +23,13 @@ export interface Catalogue {
 }
 
 export interface Me {
-  account: { id: string; email: string; role: string };
+  account: {
+    id: string;
+    email: string;
+    name?: string | null;
+    avatarUrl?: string | null;
+    role: string;
+  };
 }
 
 export interface Device {
