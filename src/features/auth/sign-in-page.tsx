@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { Suspense, useEffect, useState, type FormEvent, type ReactNode } from 'react';
+import { Suspense, useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -55,6 +55,14 @@ function SignInContent({ providedSession }: { providedSession?: Session }) {
   const [state, setState] = useState<
     { step: 'form'; error: string | null } | { step: 'sending' } | { step: 'sent'; to: string }
   >({ step: 'form', error: null });
+
+  // An email typed before the page finished loading is in the field, but React never saw those
+  // keystrokes: keep it, or the next render would empty the field and the form would send nothing.
+  const emailField = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    const typed = emailField.current?.value;
+    if (typed) setEmail(typed);
+  }, []);
 
   const send = async (e: FormEvent) => {
     e.preventDefault();
@@ -137,6 +145,7 @@ function SignInContent({ providedSession }: { providedSession?: Session }) {
             </Label>
             <Input
               id="email"
+              ref={emailField}
               variant="underline"
               type="email"
               name="email"
