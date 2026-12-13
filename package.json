@@ -13,6 +13,7 @@
     "start": "wrangler dev --port 3000",
     "typecheck": "tsc --noEmit && tsc -p worker",
     "test:e2e": "playwright test",
+    "deploy": "next build && wrangler pages deploy out --project-name stackroost --branch main",
     "deploy:staging": "wrangler deploy --env staging",
     "deploy:production": "wrangler deploy --env production",
     "test:unit": "node --test \"worker/*.test.ts\""
