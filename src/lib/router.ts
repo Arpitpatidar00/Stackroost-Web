@@ -8,14 +8,3 @@ export function scrollToHash() {
     else window.scrollTo(0, 0);
   });
 }
-
-/** Returns the same-origin path (`pathname + search + hash`) for an intercepted link click, or null. */
-export function sameOriginHref(e: MouseEvent): string | null {
-  if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)
-    return null;
-  const a = (e.target as Element).closest('a');
-  if (!a || a.target || a.hasAttribute('download')) return null;
-  const url = new URL(a.href, window.location.href);
-  if (url.origin !== window.location.origin) return null;
-  return url.pathname + url.search + url.hash;
-}

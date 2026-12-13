@@ -1,0 +1,268 @@
+/*
+ * The site's only stylesheet: Tailwind + shadcn/ui design tokens.
+ *
+ * Components style themselves with Tailwind utilities that read these tokens
+ * (`bg-background`, `text-muted-foreground`, `border-border`, `text-ember` …).
+ * To change a colour, change it here, never in a component.
+ *
+ * Themes: `:root` is the site's dark theme. `.theme-paper` (the sign-in pages)
+ * re-points the same tokens at the light paper palette, and the `paper:`
+ * variant styles anything that differs beyond the tokens.
+ */
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+@custom-variant paper (&:where(.theme-paper, .theme-paper *));
+
+/* The design's breakpoints (max-width, inclusive). */
+@custom-variant lte-560 (@media (max-width: 560px));
+@custom-variant lte-640 (@media (max-width: 640px));
+@custom-variant lte-760 (@media (max-width: 760px));
+@custom-variant lte-900 (@media (max-width: 900px));
+
+:root {
+  /* shadcn semantic tokens */
+  --radius: 14px;
+  --background: #141215;
+  --foreground: #f4f1ec;
+  --card: rgba(255, 255, 255, 0.05);
+  --card-foreground: #f4f1ec;
+  --popover: #1d1a1e;
+  --popover-foreground: #f4f1ec;
+  --primary: #f4f1ec;
+  --primary-foreground: #141215;
+  --secondary: rgba(255, 255, 255, 0.08);
+  --secondary-foreground: #f4f1ec;
+  --muted: rgba(255, 255, 255, 0.08);
+  --muted-foreground: #a8a3a0;
+  --accent: rgba(255, 255, 255, 0.05);
+  --accent-foreground: #f4f1ec;
+  --destructive: #ff5a5f;
+  --border: rgba(255, 255, 255, 0.09);
+  --input: rgba(255, 255, 255, 0.14);
+  --ring: #ff7a2f;
+
+  /* Stackroost tokens */
+  --ember: #ff7a2f;
+  --ember-light: #ff8a47;
+  --success: #5be08f;
+  --faint: #8e8884;
+  --link: #ff8a47;
+  --link-hover: #ffa770;
+  --focus-offset: 2px;
+
+  color-scheme: dark;
+}
+
+/* Light paper theme (/login, /login/email). */
+.theme-paper {
+  --background: #ede9e0;
+  --foreground: #141215;
+  --card: #fbfaf6;
+  --card-foreground: #141215;
+  --popover: #fbfaf6;
+  --popover-foreground: #141215;
+  --primary: #141215;
+  --primary-foreground: #ede9e0;
+  --muted-foreground: #6e6862;
+  --destructive: #b3261e;
+  --border: rgba(20, 18, 21, 0.22);
+  --input: rgba(20, 18, 21, 0.3);
+  --ring: #e2600f;
+  --ember: #e2600f;
+  --ember-light: #e2600f;
+  --faint: #8a847c;
+  --link: #141215;
+  --link-hover: #141215;
+  --focus-offset: 3px;
+
+  color-scheme: light;
+}
+
+@theme inline {
+  --font-sans: 'Outfit Variable', Outfit, ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-ember: var(--ember);
+  --color-ember-light: var(--ember-light);
+  --color-success: var(--success);
+  --color-faint: var(--faint);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-card: 28px;
+}
+
+/* Fixed palette: the same in every theme (ink text on the light glow panels, the paper page). */
+@theme {
+  --color-ink: #141215;
+  --color-ink-soft: #3b3740;
+  --color-ink-body: #4e4943;
+  --color-ink-muted: #6e6862;
+  --color-paper: #ede9e0;
+  --color-paper-card: #fbfaf6;
+  --color-cream: #f4f1ec;
+  --color-sheet: #1d1a1e;
+
+  /* The top highlight of the app pages' frosted panels. */
+  --shadow-panel: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+
+  --animate-fade-in: fade-in 0.22s ease-out;
+  --animate-gallop: gallop 1.9s ease-in-out infinite;
+  --animate-fleck: fleck var(--fleck-duration) ease-out var(--fleck-delay) infinite;
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  /* The sign-in rider gallops; ink flecks fly off behind it. */
+  @keyframes gallop {
+    0%,
+    100% {
+      transform: translate(0, 0) rotate(0deg);
+    }
+    25% {
+      transform: translate(-4px, -14px) rotate(-1.2deg);
+    }
+    50% {
+      transform: translate(0, -4px) rotate(0.4deg);
+    }
+    75% {
+      transform: translate(3px, -12px) rotate(-0.6deg);
+    }
+  }
+
+  @keyframes fleck {
+    0% {
+      transform: translate(0, 0) scale(1);
+      opacity: 0;
+    }
+    15% {
+      opacity: 0.85;
+    }
+    100% {
+      transform: translate(var(--fleck-dx), var(--fleck-dy)) scale(0.4);
+      opacity: 0;
+    }
+  }
+}
+
+/* Frosted panel of the app pages (pricing, account, admin, legal). */
+@utility panel {
+  @apply border border-border bg-card shadow-panel;
+}
+
+/* Frosted panel of the marketing pages (blurs what is behind it). */
+@utility glass {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+
+/* The warm "smoked glass" gradient (closing CTA, plan card, licensing illustration). */
+@utility bg-glow {
+  background-color: #cfc6bd;
+  background-image:
+    radial-gradient(900px 520px at 85% 10%, rgba(255, 170, 120, 0.65), transparent 62%),
+    radial-gradient(900px 640px at 5% 95%, rgba(150, 140, 160, 0.75), transparent 60%),
+    radial-gradient(700px 420px at 30% 20%, rgba(250, 246, 240, 0.9), transparent 70%),
+    radial-gradient(800px 500px at 70% 90%, rgba(120, 110, 120, 0.6), transparent 70%);
+  background-repeat: no-repeat;
+}
+
+/* Page canvas: ember glow top-right; the home page adds a cool glow on the left. */
+@utility bg-canvas {
+  background-color: var(--background);
+  background-image: radial-gradient(900px 600px at 85% -2%, rgba(255, 122, 47, 0.16), transparent 70%);
+  background-repeat: no-repeat;
+}
+
+@utility bg-canvas-home {
+  background-color: var(--background);
+  background-image:
+    radial-gradient(900px 600px at 85% -5%, rgba(255, 122, 47, 0.16), transparent 70%),
+    radial-gradient(800px 600px at 0% 40%, rgba(196, 178, 166, 0.08), transparent 70%);
+  background-repeat: no-repeat;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  /* The design is set on the browser's default line height, not Tailwind's 1.5. */
+  html {
+    line-height: normal;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+
+  a {
+    color: var(--link);
+    text-decoration: none;
+  }
+
+  a:hover {
+    color: var(--link-hover);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: var(--focus-offset);
+  }
+
+  button:disabled {
+    opacity: 0.55;
+    cursor: default;
+  }
+
+  /* Tailwind's preflight clears legend padding; the browser default keeps the design's 2px inset. */
+  legend {
+    padding-inline: 2px;
+  }
+
+  /* Tailwind's preflight darkens placeholders; the design uses the browser's own grey. */
+  ::placeholder {
+    color: revert;
+    opacity: revert;
+  }
+
+  /* Keep the browser's spacing around checkboxes and radios, as the design was drawn with it. */
+  input[type='checkbox'],
+  input[type='radio'] {
+    margin: revert;
+  }
+}

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { EmailLinkPage } from '../../../views/SignInPage';
+import { EmailLinkPage } from '@/features/auth/email-link-page';
 
 export const metadata: Metadata = {
   title: 'Signing in — Stackroost',

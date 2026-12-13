@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
-import { AppShell } from '../../components/AppShell';
-import { LegalPage, type LegalSection } from '../../components/LegalPage';
-import { config } from '../../lib/config';
+import { AppShell } from '@/components/layout/app-shell';
+import { LegalPage, type LegalSection } from '@/components/shared/legal-page';
+import { config } from '@/lib/config';
 
 export const metadata: Metadata = {
   title: 'Privacy Policy — Stackroost',
