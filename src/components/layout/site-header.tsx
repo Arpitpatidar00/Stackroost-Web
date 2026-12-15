@@ -15,8 +15,8 @@ const chrome =
  * Floating two-corner header (brand left, account + dial trigger right) that
  * expands into a full-screen smoked-glass blur with a rotary navigation dial.
  * `theme="light"` is the paper variant used inside `.theme-paper`. `backToSite`
- * (the sign-in pages) shows a quiet "← Back to site" link in place of the
- * account and sign-in pills.
+ * (the sign-in pages) is a larger, quieter header that scrolls with the page,
+ * with a "← Back to site" link in place of the account and sign-in pills.
  */
 export function SiteHeader({
   path,
@@ -61,25 +61,40 @@ export function SiteHeader({
 
   return (
     <>
-      <header className="pointer-events-none sticky top-0 z-60 px-[clamp(14px,2vw,28px)] py-4">
+      <header
+        className={cn(
+          'pointer-events-none z-60',
+          backToSite
+            ? 'relative px-[clamp(20px,4vw,56px)] py-[26px]'
+            : 'sticky top-0 px-[clamp(14px,2vw,28px)] py-4'
+        )}
+      >
         <nav aria-label="Main" className="flex w-full items-center justify-between gap-3">
           <Link
             href="/"
             onClick={close}
-            className="pointer-events-auto inline-flex h-[46px] items-center gap-2.5 px-1 text-foreground transition-opacity duration-200 ease-[ease] hover:text-foreground hover:opacity-85"
+            className={cn(
+              'pointer-events-auto inline-flex h-[46px] items-center gap-2.5 px-1 text-foreground transition-opacity duration-200 ease-[ease] hover:text-foreground hover:opacity-85',
+              backToSite && 'h-12 px-0'
+            )}
           >
-            <BrandMark />
-            <span className="text-[17px] font-semibold tracking-[-0.025em] text-foreground">
+            <BrandMark size={backToSite ? 28 : 24} />
+            <span
+              className={cn(
+                'text-[17px] font-semibold tracking-[-0.025em] text-foreground',
+                backToSite && 'text-[21px] tracking-[-0.02em] max-[360px]:text-[17px]'
+              )}
+            >
               stackroost
             </span>
           </Link>
 
-          <div className="flex items-center gap-2.5">
+          <div className={cn('flex items-center gap-2.5', backToSite && 'gap-[22px] lte-560:gap-3')}>
             {backToSite ? (
               <Link
                 href="/"
                 onClick={close}
-                className="pointer-events-auto mr-1.5 border-b border-foreground/35 pb-px text-[14px] text-foreground hover:border-foreground hover:text-foreground"
+                className="pointer-events-auto border-b border-foreground/45 pb-0.5 text-[15px] whitespace-nowrap text-foreground hover:border-ember-light hover:text-ember-light"
               >
                 ← Back to site
               </Link>
@@ -124,6 +139,8 @@ export function SiteHeader({
                 chrome,
                 'size-[46px] cursor-pointer justify-center p-0 hover:border-white/28 hover:bg-[rgba(30,26,32,0.85)]',
                 'paper:border-ink/16 paper:bg-paper-card/85 paper:shadow-[0_8px_22px_rgba(20,18,21,0.08),inset_0_1px_0_rgba(255,255,255,0.7)] paper:hover:border-ink/34 paper:hover:bg-paper-card',
+                backToSite &&
+                  'size-12 shrink-0 border-foreground/20 bg-transparent shadow-none backdrop-blur-none backdrop-saturate-100 hover:border-foreground/50 hover:bg-transparent',
                 open &&
                   'border-ember/45 hover:border-ember/45 paper:border-ember/55 paper:hover:border-ember/55'
               )}

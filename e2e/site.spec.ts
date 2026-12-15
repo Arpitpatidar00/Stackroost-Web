@@ -55,33 +55,46 @@ test.describe('sign in', () => {
     await expect(page.getByText('Looking for your licence key?')).toBeVisible();
   });
 
-  test('the rider painting gallops where WebGL works', async ({ page }, testInfo) => {
-    test.skip(testInfo.project.name === 'phone', 'Narrow screens hide the painting.');
+  // Two frames of the painting, a moment apart: the same picture or not.
+  const paintingMoves = async (page: Page) => {
+    const painting = page.getByRole('region', { name: 'Ink painting of a rider' });
+    await painting.scrollIntoViewIfNeeded();
+    const webgl = await page.evaluate(
+      () => !!document.createElement('canvas').getContext('webgl')
+    );
+    if (!webgl) {
+      await expect(painting.locator('img')).toBeVisible(); // the original, on paper
+      test.skip(true, 'No WebGL in this browser: the still painting is all there is.');
+    }
+    const canvas = painting.locator('canvas');
+    await expect(canvas).toHaveCSS('opacity', '1');
+    const before = await canvas.screenshot();
+    await page.waitForTimeout(400);
+    return !before.equals(await canvas.screenshot());
+  };
+
+  test('the rider painting gallops where WebGL works', async ({ page }) => {
     await mockApi(page);
     await page.goto('/login');
-    const painting = page.getByRole('region', { name: 'Ink painting of a rider' });
-    await expect(painting.locator('img')).toBeVisible();
-    const webgl = await page.evaluate(() => {
-      const canvas = document.createElement('canvas');
-      return !!(canvas.getContext('webgl2') ?? canvas.getContext('webgl'));
-    });
-    test.skip(!webgl, 'No WebGL in this browser: the still painting is all there is.');
-    await expect(painting.locator('canvas')).toHaveCSS('opacity', '1');
+    expect(await paintingMoves(page)).toBe(true);
   });
 
-  test('the rider painting stays still when motion is reduced', async ({ page }, testInfo) => {
-    test.skip(testInfo.project.name === 'phone', 'Narrow screens hide the painting.');
+  test('the rider painting stays still when motion is reduced', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await mockApi(page);
     await page.goto('/login');
-    const painting = page.getByRole('region', { name: 'Ink painting of a rider' });
-    await expect(painting.locator('img')).toBeVisible();
-    // Long enough for the animation to have started, were it going to: decoded, then 30 frames.
-    await painting.locator('img').evaluate(async (img: HTMLImageElement) => {
-      await img.decode();
-      for (let i = 0; i < 30; i++) await new Promise(requestAnimationFrame);
+    expect(await paintingMoves(page)).toBe(false);
+  });
+
+  test('without WebGL the original painting shows', async ({ page }) => {
+    await page.addInitScript(() => {
+      HTMLCanvasElement.prototype.getContext = () => null;
     });
-    await expect(painting.locator('canvas')).toHaveCSS('opacity', '0');
+    await mockApi(page);
+    await page.goto('/login');
+    const painting = page.getByRole('region', { name: 'Ink painting of a rider' });
+    await painting.scrollIntoViewIfNeeded();
+    await expect(painting.locator('img')).toBeVisible();
   });
 
   test('an off-site return path falls back to the account page', async ({ page }) => {
@@ -120,8 +133,9 @@ test.describe('sign in', () => {
     await expect(pageStatus(page)).toContainText('Check your inbox');
     await expect(pageStatus(page)).toContainText('rider@example.com');
     expect(sent).toEqual({ email: 'rider@example.com', returnTo: '/pricing' });
-    await page.getByRole('button', { name: 'Use a different email' }).click();
-    await expect(page.getByLabel('Email', { exact: true })).toBeVisible();
+    // The form stays, so another address is just typed over this one.
+    await page.getByLabel('Email', { exact: true }).fill('other@example.com');
+    await expect(pageStatus(page)).toHaveCount(0);
   });
 
   test('shows the throttle message from the API', async ({ page }) => {
@@ -504,5 +518,79 @@ test.describe('account', () => {
     await expect(page.getByRole('heading', { name: 'No plan yet' })).toBeVisible();
     await expect(page.getByRole('link', { name: 'See plans' })).toBeVisible();
     await expect(page.getByText('No invoices yet.')).toBeVisible();
+  });
+});
+
+test.describe('connecting the Mac app', () => {
+  const state = 's'.repeat(43);
+  const challenge = 'c'.repeat(43);
+  const link = `/connect?port=51234&state=${state}&challenge=${challenge}`;
+
+  test('signed out: signs in first, then comes back to connect', async ({ page }) => {
+    await mockApi(page);
+    await page.goto(link);
+    await expect(page.getByRole('heading', { name: 'Welcome back.' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Continue with Google' })).toHaveAttribute(
+      'href',
+      `${API}/v1/auth/google?returnTo=${encodeURIComponent(link)}`
+    );
+  });
+
+  test('signed in: asks first, then hands the code to the app on this Mac', async ({ page }) => {
+    let asked: unknown = null;
+    let callback: URL | null = null;
+    await mockApi(page, {
+      signedIn: true,
+      handlers: {
+        'POST /v1/account/app-code': (r) => {
+          asked = r.request().postDataJSON();
+          return r.fulfill(json({ code: 'one.time' }));
+        },
+      },
+    });
+    await page.route('http://127.0.0.1:51234/**', (r) => {
+      callback = new URL(r.request().url());
+      return r.fulfill({ contentType: 'text/html', body: 'app' });
+    });
+    await page.goto(link);
+    await expect(page.getByRole('heading', { name: 'Connect this Mac?' })).toBeVisible();
+    expect(asked).toBeNull();
+    await page.getByRole('button', { name: 'Connect this Mac' }).click();
+    await expect.poll(() => callback?.searchParams.get('code')).toBe('one.time');
+    expect(callback!.searchParams.get('state')).toBe(state);
+    expect(asked).toEqual({ codeChallenge: challenge });
+  });
+
+  test('without a plan it points to pricing', async ({ page }) => {
+    await mockApi(page, {
+      signedIn: true,
+      handlers: {
+        'POST /v1/account/app-code': (r) =>
+          fail(r, 422, 'NO_SUBSCRIPTION', 'You need a plan to use the app.'),
+      },
+    });
+    await page.goto(link);
+    await page.getByRole('button', { name: 'Connect this Mac' }).click();
+    await expect(pageAlert(page)).toContainText('You need a plan to use the app.');
+    await expect(pageAlert(page).getByRole('link', { name: 'See plans' })).toHaveAttribute(
+      'href',
+      '/pricing'
+    );
+  });
+
+  test('an incomplete or altered link says to start from the app', async ({ page }) => {
+    await mockApi(page, { signedIn: true });
+    for (const bad of ['/connect', link.replace('51234', '80'), link.replace('51234', 'evil.test')]) {
+      await page.goto(bad);
+      await expect(pageAlert(page)).toContainText('choose “Continue with Google” there');
+    }
+  });
+
+  test('the app sends the browser back with the outcome', async ({ page }) => {
+    await mockApi(page);
+    await page.goto('/connect?status=done');
+    await expect(page.getByRole('heading', { name: 'You’re in.' })).toBeVisible();
+    await page.goto('/connect?status=failed');
+    await expect(pageAlert(page)).toContainText('Go back to the app to see why');
   });
 });

@@ -4,6 +4,7 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { versionLine } from '@/components/shared/closing-cta';
 import { config } from '@/lib/config';
+import { cn } from '@/lib/utils';
 
 /** Per-theme strengths of the brush, watermark and mark (colours come from the theme tokens). */
 const OPACITY = {
@@ -14,54 +15,71 @@ const OPACITY = {
 const roundLink =
   'flex size-11 items-center justify-center rounded-full border-[1.5px] border-foreground/28 [transition:background_0.2s,border-color_0.2s] hover:border-foreground/55 hover:bg-foreground/8 paper:border-foreground paper:hover:border-foreground paper:hover:bg-foreground/6';
 
-/** Shared site footer: editorial brush stroke, watermark and links, for dark or paper pages. */
-export function SiteFooter({ theme = 'dark' }: { theme?: 'dark' | 'light' }) {
+/**
+ * Shared site footer: editorial brush stroke, watermark and links, for dark or paper pages.
+ * `plain` (the sign-in pages) has a hairline across the page in place of the brush stroke.
+ */
+export function SiteFooter({
+  theme = 'dark',
+  plain = false,
+}: {
+  theme?: 'dark' | 'light';
+  plain?: boolean;
+}) {
   const o = OPACITY[theme];
   const filterId = `footer-brush-${theme}`;
 
   return (
     <footer
       id="footer"
-      className="relative z-2 overflow-x-clip px-[clamp(24px,4vw,64px)] pt-6 pb-10"
+      className={cn(
+        'relative z-2 overflow-x-clip px-[clamp(24px,4vw,64px)] pt-6 pb-10',
+        plain && 'border-t border-foreground/8 px-[clamp(20px,4vw,56px)] pt-10'
+      )}
     >
-      <svg
-        viewBox="0 0 1300 24"
-        preserveAspectRatio="none"
-        aria-hidden="true"
-        className="block h-[18px] w-full"
-      >
-        <defs>
-          <filter id={filterId} x="-10%" y="-40%" width="120%" height="180%">
-            <feTurbulence
-              type="fractalNoise"
-              baseFrequency="0.9 0.06"
-              numOctaves={3}
-              seed={7}
-              result="n"
-            />
-            <feDisplacementMap
-              in="SourceGraphic"
-              in2="n"
-              scale={9}
-              xChannelSelector="R"
-              yChannelSelector="G"
-            />
-          </filter>
-        </defs>
-        <path
-          d="M6 12 C 300 6, 800 18, 1294 10"
-          fill="none"
-          className="stroke-foreground"
-          strokeOpacity={o.brush}
-          strokeWidth="3"
-          strokeLinecap="round"
-          filter={`url(#${filterId})`}
-        />
-      </svg>
+      {!plain && (
+        <svg
+          viewBox="0 0 1300 24"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+          className="block h-[18px] w-full"
+        >
+          <defs>
+            <filter id={filterId} x="-10%" y="-40%" width="120%" height="180%">
+              <feTurbulence
+                type="fractalNoise"
+                baseFrequency="0.9 0.06"
+                numOctaves={3}
+                seed={7}
+                result="n"
+              />
+              <feDisplacementMap
+                in="SourceGraphic"
+                in2="n"
+                scale={9}
+                xChannelSelector="R"
+                yChannelSelector="G"
+              />
+            </filter>
+          </defs>
+          <path
+            d="M6 12 C 300 6, 800 18, 1294 10"
+            fill="none"
+            className="stroke-foreground"
+            strokeOpacity={o.brush}
+            strokeWidth="3"
+            strokeLinecap="round"
+            filter={`url(#${filterId})`}
+          />
+        </svg>
+      )}
 
       <div
         aria-hidden="true"
-        className="mt-10 flex items-center justify-center gap-[clamp(12px,2vw,28px)] select-none"
+        className={cn(
+          'mt-10 flex items-center justify-center gap-[clamp(12px,2vw,28px)] select-none',
+          plain && 'mt-0'
+        )}
       >
         <svg viewBox="0 0 120 120" className="h-auto w-[clamp(90px,13vw,190px)]">
           <rect
@@ -94,7 +112,7 @@ export function SiteFooter({ theme = 'dark' }: { theme?: 'dark' | 'light' }) {
           <circle cx="60" cy="16" r="8" className="fill-ember" fillOpacity={o.ember} />
         </svg>
         <span className="text-[length:clamp(56px,15vw,224px)] leading-[0.9] font-bold tracking-[-0.06em] whitespace-nowrap text-foreground/7 paper:text-foreground/9">
-          Stackroost
+          {plain ? 'stackroost' : 'Stackroost'}
         </span>
       </div>
 

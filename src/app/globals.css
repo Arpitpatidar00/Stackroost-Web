@@ -175,6 +175,17 @@
   background-repeat: no-repeat;
 }
 
+/* The sign-in pages: a wider, softer glow from the corner. */
+@utility bg-canvas-auth {
+  background-color: var(--background);
+  background-image: radial-gradient(
+    1100px 720px at 100% -12%,
+    rgba(255, 122, 47, 0.15),
+    transparent 62%
+  );
+  background-repeat: no-repeat;
+}
+
 @utility bg-canvas-home {
   background-color: var(--background);
   background-image:
