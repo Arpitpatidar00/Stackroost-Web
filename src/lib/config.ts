@@ -1,6 +1,10 @@
+/** Same origin as the production site (functions/api), so the session cookie is first-party. */
+const DEFAULT_API_URL =
+  process.env.NODE_ENV === 'production' ? 'https://stackroost.dpdns.org/api' : 'http://localhost:4000';
+
 /** Build-time configuration (NEXT_PUBLIC_* in .env or CI). Unset or empty values fall back or are hidden, never invented. */
 export const config = {
-  apiUrl: (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000').replace(/\/$/, ''),
+  apiUrl: (process.env.NEXT_PUBLIC_API_URL || DEFAULT_API_URL).replace(/\/$/, ''),
   downloadUrl:
     process.env.NEXT_PUBLIC_DOWNLOAD_URL ||
     'https://github.com/Arpitpatidar00/Stackroost/releases/latest',

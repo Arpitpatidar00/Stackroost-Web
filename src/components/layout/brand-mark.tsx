@@ -1,7 +1,7 @@
 /** The Stackroost mark: three stacked bars and the ember rising above them. */
-export function BrandMark() {
+export function BrandMark({ size = 24 }: { size?: number }) {
   return (
-    <svg width="24" height="24" viewBox="0 0 120 120" aria-hidden="true">
+    <svg width={size} height={size} viewBox="0 0 120 120" aria-hidden="true">
       <rect
         x="16"
         y="80"

@@ -9,7 +9,8 @@ const STEPS = [
 ];
 
 /** "How licensing works", with the app's Settings › License pane as an illustration. */
-export function Licensing({ topPlan }: { topPlan: string | null }) {
+export function Licensing({ topPlan, free }: { topPlan: string | null; free: boolean }) {
+  const steps = free ? ['Sign in and we email you a licence key.', ...STEPS.slice(1)] : STEPS;
   return (
     <Container asChild>
       <section className="pt-[72px] pb-24">
@@ -19,7 +20,7 @@ export function Licensing({ topPlan }: { topPlan: string | null }) {
             <SectionHeading>One key. Checked offline.</SectionHeading>
           </div>
           <ol className="m-0 flex flex-[1_1_420px] list-none flex-col gap-3.5 p-0 text-[16px]">
-            {STEPS.map((step, i) => (
+            {steps.map((step, i) => (
               <li key={step} className="flex items-baseline gap-3.5">
                 <span className="font-mono text-ember-light">0{i + 1}</span>
                 <span>{step}</span>

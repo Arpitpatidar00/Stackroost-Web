@@ -15,3 +15,6 @@
   X-Robots-Tag: noindex, nofollow
 /account*
   X-Robots-Tag: noindex, nofollow
+/connect*
+  X-Robots-Tag: noindex, nofollow
+  Referrer-Policy: no-referrer

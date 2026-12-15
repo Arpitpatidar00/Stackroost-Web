@@ -4,8 +4,8 @@ import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { api, safeReturnTo } from '@/lib/api';
-import { PaperEyebrow, PaperShell } from './paper-shell';
-import { errorMessage, inkPill } from './sign-in-page';
+import { AuthEyebrow, AuthShell } from './auth-shell';
+import { bigPill, errorMessage } from './sign-in-page';
 
 /** One completion per token: React's development double-run must not spend the link twice. */
 const completions = new Map<string, Promise<{ returnTo: string }>>();
@@ -20,7 +20,7 @@ const complete = (token: string) => {
 
 const title = 'm-0 text-[56px] leading-none font-semibold tracking-[-0.04em]';
 const serif = 'font-serif text-[64px] font-normal italic';
-const body = 'm-0 text-[17px] leading-[1.55] text-ink-body';
+const body = 'm-0 text-[17px] leading-[1.55] text-muted-foreground';
 
 /** `/login/email#token=…`: the link from the sign-in email. The token is POSTed, so a mail scanner's GET can't spend it. */
 export function EmailLinkPage() {
@@ -52,8 +52,8 @@ export function EmailLinkPage() {
   }, []);
 
   return (
-    <PaperShell>
-      <PaperEyebrow>Account · Sign in</PaperEyebrow>
+    <AuthShell>
+      <AuthEyebrow>Account · Sign in</AuthEyebrow>
       {error ? (
         <>
           <h1 className={title}>
@@ -62,7 +62,7 @@ export function EmailLinkPage() {
           <p role="alert" className={body}>
             {error}
           </p>
-          <Button asChild size="none" className={inkPill}>
+          <Button asChild size="none" className={bigPill}>
             <Link href="/login">
               Get a new sign-in link <span aria-hidden="true">→</span>
             </Link>
@@ -78,6 +78,6 @@ export function EmailLinkPage() {
           </p>
         </>
       )}
-    </PaperShell>
+    </AuthShell>
   );
 }
