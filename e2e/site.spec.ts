@@ -506,3 +506,77 @@ test.describe('account', () => {
     await expect(page.getByText('No invoices yet.')).toBeVisible();
   });
 });
+
+test.describe('connecting the Mac app', () => {
+  const state = 's'.repeat(43);
+  const challenge = 'c'.repeat(43);
+  const link = `/connect?port=51234&state=${state}&challenge=${challenge}`;
+
+  test('signed out: signs in first, then comes back to connect', async ({ page }) => {
+    await mockApi(page);
+    await page.goto(link);
+    await expect(page.getByRole('heading', { name: 'Welcome back.' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Continue with Google' })).toHaveAttribute(
+      'href',
+      `${API}/v1/auth/google?returnTo=${encodeURIComponent(link)}`
+    );
+  });
+
+  test('signed in: asks first, then hands the code to the app on this Mac', async ({ page }) => {
+    let asked: unknown = null;
+    let callback: URL | null = null;
+    await mockApi(page, {
+      signedIn: true,
+      handlers: {
+        'POST /v1/account/app-code': (r) => {
+          asked = r.request().postDataJSON();
+          return r.fulfill(json({ code: 'one.time' }));
+        },
+      },
+    });
+    await page.route('http://127.0.0.1:51234/**', (r) => {
+      callback = new URL(r.request().url());
+      return r.fulfill({ contentType: 'text/html', body: 'app' });
+    });
+    await page.goto(link);
+    await expect(page.getByRole('heading', { name: 'Connect this Mac?' })).toBeVisible();
+    expect(asked).toBeNull();
+    await page.getByRole('button', { name: 'Connect this Mac' }).click();
+    await expect.poll(() => callback?.searchParams.get('code')).toBe('one.time');
+    expect(callback!.searchParams.get('state')).toBe(state);
+    expect(asked).toEqual({ codeChallenge: challenge });
+  });
+
+  test('without a plan it points to pricing', async ({ page }) => {
+    await mockApi(page, {
+      signedIn: true,
+      handlers: {
+        'POST /v1/account/app-code': (r) =>
+          fail(r, 422, 'NO_SUBSCRIPTION', 'You need a plan to use the app.'),
+      },
+    });
+    await page.goto(link);
+    await page.getByRole('button', { name: 'Connect this Mac' }).click();
+    await expect(pageAlert(page)).toContainText('You need a plan to use the app.');
+    await expect(pageAlert(page).getByRole('link', { name: 'See plans' })).toHaveAttribute(
+      'href',
+      '/pricing'
+    );
+  });
+
+  test('an incomplete or altered link says to start from the app', async ({ page }) => {
+    await mockApi(page, { signedIn: true });
+    for (const bad of ['/connect', link.replace('51234', '80'), link.replace('51234', 'evil.test')]) {
+      await page.goto(bad);
+      await expect(pageAlert(page)).toContainText('choose “Continue with Google” there');
+    }
+  });
+
+  test('the app sends the browser back with the outcome', async ({ page }) => {
+    await mockApi(page);
+    await page.goto('/connect?status=done');
+    await expect(page.getByRole('heading', { name: 'You’re in.' })).toBeVisible();
+    await page.goto('/connect?status=failed');
+    await expect(pageAlert(page)).toContainText('Go back to the app to see why');
+  });
+});
