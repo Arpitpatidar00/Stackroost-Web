@@ -1,7 +1,8 @@
 # Continuous deployment to Cloudflare Workers, free plan (wrangler.jsonc: static assets + the /api
 # pass-through in worker/index.ts).
 #   push to `staging` → stackroost-web-staging (its /api → the stackroost-api-staging Worker)
-#   push to `main`    → stackroost-web         (its /api → the stackroost-api Worker; the GitHub
+#   push to `main`    → https://stackroost.dpdns.org, the Pages project `stackroost` (functions/api
+#                                               → the stackroost-api Worker; the GitHub
 #                                               `production` environment can require approval)
 # Deploy the backend first: the service binding needs its API Worker to exist.
 # NEXT_PUBLIC_* values are compiled in, so each environment gets its own build.
@@ -27,10 +28,10 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: ${{ github.ref_name == 'main' && 'production' || 'staging' }}
-      url: https://${{ github.ref_name == 'main' && 'stackroost-web' || 'stackroost-web-staging' }}.arpitpatidarappi01.workers.dev
+      url: ${{ github.ref_name == 'main' && 'https://stackroost.dpdns.org' || 'https://stackroost-web-staging.arpitpatidarappi01.workers.dev' }}
     env:
       TARGET: ${{ github.ref_name == 'main' && 'production' || 'staging' }}
-      SITE: https://${{ github.ref_name == 'main' && 'stackroost-web' || 'stackroost-web-staging' }}.arpitpatidarappi01.workers.dev
+      SITE: ${{ github.ref_name == 'main' && 'https://stackroost.dpdns.org' || 'https://stackroost-web-staging.arpitpatidarappi01.workers.dev' }}
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       WRANGLER_HIDE_BANNER: 'true'
@@ -58,7 +59,13 @@ jobs:
           NEXT_PUBLIC_DMG_SIZE_MB: ${{ vars.NEXT_PUBLIC_DMG_SIZE_MB }}
           NEXT_PUBLIC_SUPPORTED_MACS: ${{ vars.NEXT_PUBLIC_SUPPORTED_MACS }}
       - name: Deploy
-        run: npx wrangler deploy --env "$TARGET" --tag "${GITHUB_SHA::7}" --message "${GITHUB_REF_NAME} ${GITHUB_SHA::7}"
+        # Production is the Pages project (its token also needs Cloudflare Pages: Edit).
+        run: |
+          if [ "$TARGET" = production ]; then
+            npx wrangler pages deploy out --project-name stackroost --branch main --commit-hash "$GITHUB_SHA"
+          else
+            npx wrangler deploy --env staging --tag "${GITHUB_SHA::7}" --message "${GITHUB_REF_NAME} ${GITHUB_SHA::7}"
+          fi
       - name: Smoke test
         run: |
           curl -fsS --retry 6 --retry-delay 5 --retry-all-errors "$SITE/" > /dev/null
