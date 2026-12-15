@@ -14,16 +14,20 @@ const chrome =
 /**
  * Floating two-corner header (brand left, account + dial trigger right) that
  * expands into a full-screen smoked-glass blur with a rotary navigation dial.
- * `theme="light"` is the paper variant used inside `.theme-paper` (sign-in pages).
+ * `theme="light"` is the paper variant used inside `.theme-paper`. `backToSite`
+ * (the sign-in pages) shows a quiet "← Back to site" link in place of the
+ * account and sign-in pills.
  */
 export function SiteHeader({
   path,
   session,
   theme = 'dark',
+  backToSite = false,
 }: {
   path: string;
   session: Session;
   theme?: 'dark' | 'light';
+  backToSite?: boolean;
 }) {
   const signedIn = session.state === 'signed-in' ? session.me : null;
 
@@ -71,11 +75,11 @@ export function SiteHeader({
           </Link>
 
           <div className="flex items-center gap-2.5">
-            {theme === 'light' ? (
+            {backToSite ? (
               <Link
                 href="/"
                 onClick={close}
-                className="pointer-events-auto mr-1.5 border-b border-ink/35 pb-px text-[14px] text-foreground hover:border-ink"
+                className="pointer-events-auto mr-1.5 border-b border-foreground/35 pb-px text-[14px] text-foreground hover:border-foreground hover:text-foreground"
               >
                 ← Back to site
               </Link>

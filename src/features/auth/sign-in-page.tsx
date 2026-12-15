@@ -9,28 +9,28 @@ import { Label } from '@/components/ui/label';
 import { ApiError, api, safeReturnTo, signInUrl } from '@/lib/api';
 import { useSession, type Session } from '@/lib/session';
 import { cn } from '@/lib/utils';
-import { PaperEyebrow, PaperShell } from './paper-shell';
+import { AuthEyebrow, AuthShell } from './auth-shell';
 
 const EMAIL_SHAPE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export const errorMessage = (e: unknown) =>
   e instanceof ApiError ? e.message : 'Something went wrong. Please try again.';
 
-/** Underlined ink link used on the paper pages. */
-export const inkLink = 'border-b border-ink/35 pb-px hover:border-ink';
+/** Underlined text link of the sign-in pages (colour set where it is used). */
+export const authLink = 'border-b border-foreground/30 pb-px hover:border-foreground';
 
-/** The big ink pill: submit, and "Get a new sign-in link". */
-export const inkPill =
-  'mt-1.5 flex h-14 gap-2.5 border-0 whitespace-normal text-[16px] transition-[background] duration-200 not-disabled:hover:bg-[#2a2629]';
+/** The big light pill: submit, and "Get a new sign-in link". */
+export const bigPill =
+  'mt-1.5 flex h-14 gap-2.5 border-0 whitespace-normal text-[16px] transition-[background] duration-200 not-disabled:hover:bg-white';
 
 /** `/login`: Google or an emailed sign-in link, then back to `?returnTo=`. Also where a failed Google sign-in lands (`?error=`). */
 export function SignInPage({ session: providedSession }: { session?: Session }) {
   return (
     <Suspense
       fallback={
-        <PaperShell>
-          <PaperEyebrow>Account · Sign in</PaperEyebrow>
-        </PaperShell>
+        <AuthShell>
+          <AuthEyebrow>Account · Sign in</AuthEyebrow>
+        </AuthShell>
       }
     >
       <SignInContent providedSession={providedSession} />
@@ -83,8 +83,8 @@ function SignInContent({ providedSession }: { providedSession?: Session }) {
   const formError = state.step === 'form' ? state.error : null;
 
   return (
-    <PaperShell>
-      <PaperEyebrow>Account · Sign in</PaperEyebrow>
+    <AuthShell>
+      <AuthEyebrow>Account · Sign in</AuthEyebrow>
       <div className="relative">
         <h1 className="m-0 text-[76px] leading-[0.95] font-semibold tracking-[-0.045em] lte-560:text-[60px]!">
           Welcome
@@ -94,7 +94,7 @@ function SignInContent({ providedSession }: { providedSession?: Session }) {
           </span>
         </h1>
         <BrushUnderline />
-        <p className="mt-[26px] mb-0 max-w-[380px] text-[17px] leading-[1.55] text-ink-body">
+        <p className="mt-[26px] mb-0 max-w-[380px] text-[17px] leading-[1.55] text-muted-foreground">
           Saddle up. Sign in to manage your licence, your Macs and billing.
         </p>
       </div>
@@ -110,20 +110,20 @@ function SignInContent({ providedSession }: { providedSession?: Session }) {
       {state.step === 'sent' ? (
         <div
           role="status"
-          className="flex flex-col gap-3.5 rounded-[20px] border-[1.5px] border-ink bg-paper-card px-6 py-[22px] shadow-[4px_4px_0_#141215]"
+          className="panel flex flex-col gap-3.5 rounded-[20px] px-6 py-[22px]"
         >
           <span className="flex items-center gap-2.5">
             <MailIcon />
             <b className="text-[18px] font-semibold">Check your inbox</b>
           </span>
-          <p className="m-0 text-[15px] leading-[1.55] text-ink-body">
-            We sent a sign-in link to <b className="font-semibold text-ink">{state.to}</b>. It works
+          <p className="m-0 text-[15px] leading-[1.55] text-muted-foreground">
+            We sent a sign-in link to <b className="font-semibold text-foreground">{state.to}</b>. It works
             once and expires in 15 minutes. Nothing there? Check spam, or ask for another.
           </p>
           <button
             type="button"
             onClick={() => setState({ step: 'form', error: null })}
-            className={`cursor-pointer self-start border-0 bg-none p-0 text-[14px] font-medium text-ink ${inkLink}`}
+            className={`cursor-pointer self-start border-0 bg-none p-0 text-[14px] font-medium text-foreground ${authLink}`}
           >
             Use a different email
           </button>
@@ -132,9 +132,9 @@ function SignInContent({ providedSession }: { providedSession?: Session }) {
         <div className="flex flex-col gap-3.5">
           <GoogleButton returnTo={returnTo} />
           <div className="my-2 flex items-center gap-3.5 text-[13px] text-faint">
-            <span className="h-px flex-1 bg-ink/22" />
+            <span className="h-px flex-1 bg-foreground/15" />
             or with email
-            <span className="h-px flex-1 bg-ink/22" />
+            <span className="h-px flex-1 bg-foreground/15" />
           </div>
           <form onSubmit={(e) => void send(e)} noValidate className="flex flex-col gap-3.5">
             <Label
@@ -171,7 +171,7 @@ function SignInContent({ providedSession }: { providedSession?: Session }) {
               size="none"
               disabled={state.step === 'sending'}
               // The design kept the browser's own button padding here.
-              className={cn(inkPill, '[padding:revert]')}
+              className={cn(bigPill, '[padding:revert]')}
             >
               {state.step === 'sending' ? (
                 'Sending…'
@@ -186,33 +186,42 @@ function SignInContent({ providedSession }: { providedSession?: Session }) {
       )}
 
       <div className="flex flex-col gap-4">
-        <p className="m-0 text-[14px] text-ink-body">
+        <p className="m-0 text-[14px] text-muted-foreground">
           New to Stackroost?{' '}
-          <Link href="/pricing" className={`font-medium ${inkLink}`}>
+          <Link
+            href="/pricing"
+            className={`font-medium text-foreground hover:text-foreground ${authLink}`}
+          >
             Pick a plan
           </Link>{' '}
           — then sign in with the same email.
         </p>
-        <div className="flex items-start gap-3 border-t border-dashed border-ink/25 pt-3.5">
+        <div className="flex items-start gap-3 border-t border-dashed border-foreground/15 pt-3.5">
           <KeyIcon />
-          <span className="text-[14px] leading-[1.5] text-ink-body">
-            <b className="font-semibold text-ink">Looking for your licence key?</b> It’s in your
+          <span className="text-[14px] leading-[1.5] text-muted-foreground">
+            <b className="font-semibold text-foreground">Looking for your licence key?</b> It’s in your
             account after you sign in, and in the email we sent when you subscribed.
           </span>
         </div>
         <p className="m-0 text-[12px] text-faint">
           By continuing you agree to the{' '}
-          <Link href="/terms" className={`text-ink-body hover:text-ink-body ${inkLink}`}>
+          <Link
+            href="/terms"
+            className={`text-muted-foreground hover:text-foreground ${authLink}`}
+          >
             Terms
           </Link>{' '}
           and{' '}
-          <Link href="/privacy" className={`text-ink-body hover:text-ink-body ${inkLink}`}>
+          <Link
+            href="/privacy"
+            className={`text-muted-foreground hover:text-foreground ${authLink}`}
+          >
             Privacy Policy
           </Link>
           .
         </p>
       </div>
-    </PaperShell>
+    </AuthShell>
   );
 }
 
@@ -223,7 +232,7 @@ function Banner({ title, children }: { title: string; children: ReactNode }) {
       className="flex flex-col gap-1 rounded-r-[12px] border-l-[3px] border-ember bg-ember/8 px-[18px] py-3.5"
     >
       <b className="text-[15px] font-semibold">{title}</b>
-      <span className="text-[14px] leading-[1.5] text-ink-body">{children}</span>
+      <span className="text-[14px] leading-[1.5] text-muted-foreground">{children}</span>
     </div>
   );
 }
@@ -233,7 +242,7 @@ function GoogleButton({ returnTo }: { returnTo: string }) {
     <a
       href={signInUrl(returnTo)}
       onClick={(e) => e.stopPropagation()}
-      className="flex h-[58px] items-center justify-center gap-3 rounded-full border-[1.5px] border-ink bg-paper-card text-[16px] font-medium shadow-[4px_4px_0_#141215] transition-[translate,box-shadow] duration-200 ease-[ease] hover:-translate-y-px hover:shadow-[6px_6px_0_#141215]"
+      className="flex h-[58px] items-center justify-center gap-3 rounded-full border border-white/16 bg-white/6 text-[16px] font-medium text-foreground shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] transition-[background,border-color] duration-200 ease-[ease] hover:border-white/28 hover:bg-white/10 hover:text-foreground"
     >
       <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true">
         <path
@@ -290,7 +299,7 @@ function KeyIcon() {
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
-      className="mt-0.5 shrink-0 stroke-ink"
+      className="mt-0.5 shrink-0 stroke-muted-foreground"
     >
       <circle cx="7.5" cy="15.5" r="5.5" />
       <path d="m21 2-9.6 9.6" />

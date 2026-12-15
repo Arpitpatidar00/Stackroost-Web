@@ -5,9 +5,9 @@
  * (`bg-background`, `text-muted-foreground`, `border-border`, `text-ember` …).
  * To change a colour, change it here, never in a component.
  *
- * Themes: `:root` is the site's dark theme. `.theme-paper` (the sign-in pages)
- * re-points the same tokens at the light paper palette, and the `paper:`
- * variant styles anything that differs beyond the tokens.
+ * Themes: `:root` is the site's dark theme, used by every page. `.theme-paper`
+ * re-points the same tokens at a light paper palette, and the `paper:` variant
+ * styles anything that differs beyond the tokens.
  */
 @import 'tailwindcss';
 @import 'tw-animate-css';
@@ -55,7 +55,7 @@
   color-scheme: dark;
 }
 
-/* Light paper theme (/login, /login/email). */
+/* Light paper theme. */
 .theme-paper {
   --background: #ede9e0;
   --foreground: #141215;
@@ -132,8 +132,6 @@
   --shadow-panel: inset 0 1px 0 rgba(255, 255, 255, 0.06);
 
   --animate-fade-in: fade-in 0.22s ease-out;
-  --animate-gallop: gallop 1.9s ease-in-out infinite;
-  --animate-fleck: fleck var(--fleck-duration) ease-out var(--fleck-delay) infinite;
 
   @keyframes fade-in {
     from {
@@ -141,37 +139,6 @@
     }
     to {
       opacity: 1;
-    }
-  }
-
-  /* The sign-in rider gallops; ink flecks fly off behind it. */
-  @keyframes gallop {
-    0%,
-    100% {
-      transform: translate(0, 0) rotate(0deg);
-    }
-    25% {
-      transform: translate(-4px, -14px) rotate(-1.2deg);
-    }
-    50% {
-      transform: translate(0, -4px) rotate(0.4deg);
-    }
-    75% {
-      transform: translate(3px, -12px) rotate(-0.6deg);
-    }
-  }
-
-  @keyframes fleck {
-    0% {
-      transform: translate(0, 0) scale(1);
-      opacity: 0;
-    }
-    15% {
-      opacity: 0.85;
-    }
-    100% {
-      transform: translate(var(--fleck-dx), var(--fleck-dy)) scale(0.4);
-      opacity: 0;
     }
   }
 }
