@@ -55,33 +55,46 @@ test.describe('sign in', () => {
     await expect(page.getByText('Looking for your licence key?')).toBeVisible();
   });
 
-  test('the rider painting gallops where WebGL works', async ({ page }, testInfo) => {
-    test.skip(testInfo.project.name === 'phone', 'Narrow screens hide the painting.');
+  // Two frames of the painting, a moment apart: the same picture or not.
+  const paintingMoves = async (page: Page) => {
+    const painting = page.getByRole('region', { name: 'Ink painting of a rider' });
+    await painting.scrollIntoViewIfNeeded();
+    const webgl = await page.evaluate(
+      () => !!document.createElement('canvas').getContext('webgl')
+    );
+    if (!webgl) {
+      await expect(painting.locator('img')).toBeVisible(); // the original, on paper
+      test.skip(true, 'No WebGL in this browser: the still painting is all there is.');
+    }
+    const canvas = painting.locator('canvas');
+    await expect(canvas).toHaveCSS('opacity', '1');
+    const before = await canvas.screenshot();
+    await page.waitForTimeout(400);
+    return !before.equals(await canvas.screenshot());
+  };
+
+  test('the rider painting gallops where WebGL works', async ({ page }) => {
     await mockApi(page);
     await page.goto('/login');
-    const painting = page.getByRole('region', { name: 'Ink painting of a rider' });
-    await expect(painting.locator('img')).toBeVisible();
-    const webgl = await page.evaluate(() => {
-      const canvas = document.createElement('canvas');
-      return !!(canvas.getContext('webgl2') ?? canvas.getContext('webgl'));
-    });
-    test.skip(!webgl, 'No WebGL in this browser: the still painting is all there is.');
-    await expect(painting.locator('canvas')).toHaveCSS('opacity', '1');
+    expect(await paintingMoves(page)).toBe(true);
   });
 
-  test('the rider painting stays still when motion is reduced', async ({ page }, testInfo) => {
-    test.skip(testInfo.project.name === 'phone', 'Narrow screens hide the painting.');
+  test('the rider painting stays still when motion is reduced', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await mockApi(page);
     await page.goto('/login');
-    const painting = page.getByRole('region', { name: 'Ink painting of a rider' });
-    await expect(painting.locator('img')).toBeVisible();
-    // Long enough for the animation to have started, were it going to: decoded, then 30 frames.
-    await painting.locator('img').evaluate(async (img: HTMLImageElement) => {
-      await img.decode();
-      for (let i = 0; i < 30; i++) await new Promise(requestAnimationFrame);
+    expect(await paintingMoves(page)).toBe(false);
+  });
+
+  test('without WebGL the original painting shows', async ({ page }) => {
+    await page.addInitScript(() => {
+      HTMLCanvasElement.prototype.getContext = () => null;
     });
-    await expect(painting.locator('canvas')).toHaveCSS('opacity', '0');
+    await mockApi(page);
+    await page.goto('/login');
+    const painting = page.getByRole('region', { name: 'Ink painting of a rider' });
+    await painting.scrollIntoViewIfNeeded();
+    await expect(painting.locator('img')).toBeVisible();
   });
 
   test('an off-site return path falls back to the account page', async ({ page }) => {
@@ -120,8 +133,9 @@ test.describe('sign in', () => {
     await expect(pageStatus(page)).toContainText('Check your inbox');
     await expect(pageStatus(page)).toContainText('rider@example.com');
     expect(sent).toEqual({ email: 'rider@example.com', returnTo: '/pricing' });
-    await page.getByRole('button', { name: 'Use a different email' }).click();
-    await expect(page.getByLabel('Email', { exact: true })).toBeVisible();
+    // The form stays, so another address is just typed over this one.
+    await page.getByLabel('Email', { exact: true }).fill('other@example.com');
+    await expect(pageStatus(page)).toHaveCount(0);
   });
 
   test('shows the throttle message from the API', async ({ page }) => {

@@ -10,6 +10,7 @@ import { ApiError, api, safeReturnTo, signInUrl } from '@/lib/api';
 import { useSession, type Session } from '@/lib/session';
 import { cn } from '@/lib/utils';
 import { AuthEyebrow, AuthShell } from './auth-shell';
+import type { InkRiderHandle } from './ink-rider';
 
 const EMAIL_SHAPE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -17,7 +18,8 @@ export const errorMessage = (e: unknown) =>
   e instanceof ApiError ? e.message : 'Something went wrong. Please try again.';
 
 /** Underlined text link of the sign-in pages (colour set where it is used). */
-export const authLink = 'border-b border-foreground/30 pb-px hover:border-foreground';
+export const authLink =
+  'border-b border-foreground/45 pb-0.5 hover:border-ember-light hover:text-ember-light';
 
 /** The big light pill: submit, and "Get a new sign-in link". */
 export const bigPill =
@@ -64,10 +66,22 @@ function SignInContent({ providedSession }: { providedSession?: Session }) {
     if (typed) setEmail(typed);
   }, []);
 
+  // The rider in the painting answers the form.
+  const rider = useRef<InkRiderHandle>(null);
+  const calm = useRef<ReturnType<typeof setTimeout>>(undefined);
+  useEffect(() => () => clearTimeout(calm.current), []);
+
+  const type = (value: string) => {
+    setEmail(value);
+    rider.current?.burst();
+    if (state.step !== 'sending') setState({ step: 'form', error: null });
+  };
+
   const send = async (e: FormEvent) => {
     e.preventDefault();
     const to = email.trim().toLowerCase();
     if (!EMAIL_SHAPE.test(to)) {
+      rider.current?.rear();
       setState({ step: 'form', error: 'Enter your email address, like you@example.com.' });
       return;
     }
@@ -75,6 +89,9 @@ function SignInContent({ providedSession }: { providedSession?: Session }) {
     try {
       await api('/v1/auth/email', { body: { email: to, returnTo } });
       setState({ step: 'sent', to });
+      rider.current?.setGallop(true);
+      clearTimeout(calm.current);
+      calm.current = setTimeout(() => rider.current?.setGallop(false), 2400);
     } catch (err) {
       setState({ step: 'form', error: errorMessage(err) });
     }
@@ -83,18 +100,18 @@ function SignInContent({ providedSession }: { providedSession?: Session }) {
   const formError = state.step === 'form' ? state.error : null;
 
   return (
-    <AuthShell>
+    <AuthShell riderRef={rider}>
       <AuthEyebrow>Account · Sign in</AuthEyebrow>
       <div className="relative">
-        <h1 className="m-0 text-[76px] leading-[0.95] font-semibold tracking-[-0.045em] lte-560:text-[60px]!">
+        <h1 className="m-0 text-[76px] leading-[0.95] font-semibold tracking-[-0.045em]">
           Welcome
           <br />
-          <span className="font-serif text-[88px] font-normal tracking-[-0.02em] italic lte-560:text-[70px]!">
+          <span className="font-serif text-[92px] font-normal tracking-[-0.02em] italic">
             back.
           </span>
         </h1>
         <BrushUnderline />
-        <p className="mt-[26px] mb-0 max-w-[380px] text-[17px] leading-[1.55] text-muted-foreground">
+        <p className="mt-[34px] mb-0 max-w-[400px] text-[17px] leading-[1.55] text-muted-foreground">
           Saddle up. Sign in to manage your licence, your Macs and billing.
         </p>
       </div>
@@ -107,96 +124,85 @@ function SignInContent({ providedSession }: { providedSession?: Session }) {
         </Banner>
       )}
 
-      {state.step === 'sent' ? (
-        <div
-          role="status"
-          className="panel flex flex-col gap-3.5 rounded-[20px] px-6 py-[22px]"
-        >
-          <span className="flex items-center gap-2.5">
-            <MailIcon />
-            <b className="text-[18px] font-semibold">Check your inbox</b>
-          </span>
-          <p className="m-0 text-[15px] leading-[1.55] text-muted-foreground">
-            We sent a sign-in link to <b className="font-semibold text-foreground">{state.to}</b>. It works
-            once and expires in 15 minutes. Nothing there? Check spam, or ask for another.
-          </p>
-          <button
-            type="button"
-            onClick={() => setState({ step: 'form', error: null })}
-            className={`cursor-pointer self-start border-0 bg-none p-0 text-[14px] font-medium text-foreground ${authLink}`}
+      <div className="flex flex-col gap-3.5">
+        <GoogleButton returnTo={returnTo} onAttention={(on) => rider.current?.setGallop(on)} />
+        <div className="my-2 flex items-center gap-3.5 text-[13px] text-faint">
+          <span className="h-px flex-1 bg-foreground/16" />
+          or with email
+          <span className="h-px flex-1 bg-foreground/16" />
+        </div>
+        <form onSubmit={(e) => void send(e)} noValidate className="flex flex-col gap-3.5">
+          <Label
+            htmlFor="email"
+            className="font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase"
           >
-            Use a different email
-          </button>
-        </div>
-      ) : (
-        <div className="flex flex-col gap-3.5">
-          <GoogleButton returnTo={returnTo} />
-          <div className="my-2 flex items-center gap-3.5 text-[13px] text-faint">
-            <span className="h-px flex-1 bg-foreground/15" />
-            or with email
-            <span className="h-px flex-1 bg-foreground/15" />
-          </div>
-          <form onSubmit={(e) => void send(e)} noValidate className="flex flex-col gap-3.5">
-            <Label
-              htmlFor="email"
-              className="font-mono text-[11px] tracking-[0.12em] text-muted-foreground uppercase"
+            Email
+          </Label>
+          <Input
+            id="email"
+            ref={emailField}
+            variant="underline"
+            type="email"
+            name="email"
+            placeholder="you@example.com"
+            autoComplete="email"
+            value={email}
+            onChange={(e) => type(e.target.value)}
+            aria-invalid={formError ? true : undefined}
+            aria-describedby={formError ? 'email-error' : undefined}
+            maxLength={254}
+          />
+          {formError && (
+            <p
+              id="email-error"
+              role="alert"
+              className="m-0 flex items-center gap-2 text-[14px] text-[#ff8a80]"
             >
-              Email
-            </Label>
-            <Input
-              id="email"
-              ref={emailField}
-              variant="underline"
-              type="email"
-              name="email"
-              placeholder="you@example.com"
-              autoComplete="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              aria-invalid={formError ? true : undefined}
-              aria-describedby={formError ? 'email-error' : undefined}
-              maxLength={254}
-            />
-            {formError && (
-              <p
-                id="email-error"
-                role="alert"
-                className="m-0 text-[14px] leading-[1.5] text-destructive"
-              >
-                {formError}
-              </p>
+              <StatusIcon>
+                <circle cx="12" cy="12" r="10" />
+                <path d="M12 8v4" />
+                <path d="M12 16h.01" />
+              </StatusIcon>
+              {formError}
+            </p>
+          )}
+          <Button
+            type="submit"
+            size="none"
+            disabled={state.step === 'sending'}
+            // The design kept the browser's own button padding here.
+            className={cn(bigPill, '[padding:revert]')}
+          >
+            {state.step === 'sending' ? (
+              'Sending…'
+            ) : (
+              <>
+                Email me a sign-in link <span aria-hidden="true">→</span>
+              </>
             )}
-            <Button
-              type="submit"
-              size="none"
-              disabled={state.step === 'sending'}
-              // The design kept the browser's own button padding here.
-              className={cn(bigPill, '[padding:revert]')}
-            >
-              {state.step === 'sending' ? (
-                'Sending…'
-              ) : (
-                <>
-                  Email me a sign-in link <span aria-hidden="true">→</span>
-                </>
-              )}
-            </Button>
-          </form>
-        </div>
-      )}
+          </Button>
+          {state.step === 'sent' && (
+            <p role="status" className="m-0 flex items-center gap-2 text-[14px] text-success">
+              <StatusIcon>
+                <path d="M20 6 9 17l-5-5" />
+              </StatusIcon>
+              <span className="min-w-0 break-words">
+                Link sent to {state.to}. Check your inbox.
+              </span>
+            </p>
+          )}
+        </form>
+      </div>
 
       <div className="flex flex-col gap-4">
         <p className="m-0 text-[14px] text-muted-foreground">
           New to Stackroost?{' '}
-          <Link
-            href="/pricing"
-            className={`font-medium text-foreground hover:text-foreground ${authLink}`}
-          >
+          <Link href="/pricing" className={`font-medium text-foreground ${authLink}`}>
             Pick a plan
           </Link>{' '}
           — then sign in with the same email.
         </p>
-        <div className="flex items-start gap-3 border-t border-dashed border-foreground/15 pt-3.5">
+        <div className="flex items-start gap-3 border-t border-dashed border-foreground/18 pt-4">
           <KeyIcon />
           <span className="text-[14px] leading-[1.5] text-muted-foreground">
             <b className="font-semibold text-foreground">Looking for your licence key?</b> It’s in your
@@ -207,14 +213,14 @@ function SignInContent({ providedSession }: { providedSession?: Session }) {
           By continuing you agree to the{' '}
           <Link
             href="/terms"
-            className={`text-muted-foreground hover:text-foreground ${authLink}`}
+            className={`text-muted-foreground ${authLink}`}
           >
             Terms
           </Link>{' '}
           and{' '}
           <Link
             href="/privacy"
-            className={`text-muted-foreground hover:text-foreground ${authLink}`}
+            className={`text-muted-foreground ${authLink}`}
           >
             Privacy Policy
           </Link>
@@ -237,12 +243,23 @@ function Banner({ title, children }: { title: string; children: ReactNode }) {
   );
 }
 
-function GoogleButton({ returnTo }: { returnTo: string }) {
+function GoogleButton({
+  returnTo,
+  onAttention,
+}: {
+  returnTo: string;
+  /** The pointer or keyboard focus arrives (true) or leaves (false). */
+  onAttention: (on: boolean) => void;
+}) {
   return (
     <a
       href={signInUrl(returnTo)}
       onClick={(e) => e.stopPropagation()}
-      className="flex h-[58px] items-center justify-center gap-3 rounded-full border border-white/16 bg-white/6 text-[16px] font-medium text-foreground shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] transition-[background,border-color] duration-200 ease-[ease] hover:border-white/28 hover:bg-white/10 hover:text-foreground"
+      onMouseEnter={() => onAttention(true)}
+      onMouseLeave={() => onAttention(false)}
+      onFocus={() => onAttention(true)}
+      onBlur={() => onAttention(false)}
+      className="flex h-[61px] items-center justify-center gap-3 rounded-full border-[1.5px] border-foreground/30 bg-[#1c191d] text-[16px] font-medium text-foreground transition-[background-color,border-color] duration-200 ease-[ease] hover:border-foreground/75 hover:bg-[#242025] hover:text-foreground focus-visible:border-foreground/75 focus-visible:bg-[#242025]"
     >
       <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true">
         <path
@@ -273,16 +290,16 @@ function BrushUnderline() {
       viewBox="0 0 300 40"
       preserveAspectRatio="none"
       aria-hidden="true"
-      className="absolute top-[156px] -left-1 h-[22px] w-[190px] overflow-visible lte-560:top-[124px]!"
+      className="absolute top-[158px] -left-1.5 h-[22px] w-[196px] overflow-visible"
     >
       <path
         d="M4 26 C 70 14, 150 10, 296 18"
         fill="none"
-        className="stroke-ember"
+        stroke="#e2600f"
         strokeWidth="9"
         strokeLinecap="round"
         filter="url(#brush)"
-        opacity="0.85"
+        opacity="0.9"
       />
     </svg>
   );
@@ -299,7 +316,7 @@ function KeyIcon() {
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
-      className="mt-0.5 shrink-0 stroke-muted-foreground"
+      className="mt-0.5 shrink-0 stroke-foreground"
     >
       <circle cx="7.5" cy="15.5" r="5.5" />
       <path d="m21 2-9.6 9.6" />
@@ -308,21 +325,21 @@ function KeyIcon() {
   );
 }
 
-function MailIcon() {
+function StatusIcon({ children }: { children: ReactNode }) {
   return (
     <svg
-      width="20"
-      height="20"
+      width="16"
+      height="16"
       viewBox="0 0 24 24"
       fill="none"
-      strokeWidth="1.9"
+      stroke="currentColor"
+      strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
-      className="stroke-ember"
+      className="shrink-0"
     >
-      <rect x="2" y="4" width="20" height="16" rx="2" />
-      <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+      {children}
     </svg>
   );
 }
