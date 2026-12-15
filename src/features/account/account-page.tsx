@@ -349,6 +349,8 @@ function AccountView({ isAdmin }: { isAdmin: boolean }) {
                     ending={ending}
                     everything={plan ? unlocksEverything(plan.modules) : false}
                   />
+                ) : plan ? (
+                  'Free during launch. No card, nothing to renew.'
                 ) : (
                   'Pick a plan to turn on Stackroost’s modules.'
                 )}

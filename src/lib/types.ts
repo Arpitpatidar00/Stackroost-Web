@@ -18,7 +18,10 @@ export interface Plan {
 
 export interface Catalogue {
   plans: Plan[];
-  checkout: { environment: 'sandbox' | 'production'; clientToken: string };
+  /** Paddle.js settings; null while nothing is for sale. */
+  checkout: { environment: 'sandbox' | 'production'; clientToken: string } | null;
+  /** A free launch: every account has this plan (its key) at no charge. */
+  freeAccess?: { plan: string } | null;
   license: { maxDevices: number };
 }
 

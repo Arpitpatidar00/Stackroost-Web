@@ -31,25 +31,30 @@ const FAQ: [string, string][] = [
   ['Which Macs are supported?', `macOS 11 or later, on ${config.supportedMacs}.`],
 ];
 
-/** Questions before subscribing; the first one starts open. */
-export function Faq() {
+const FREE_ACTIVATE =
+  'Sign in and we email you a licence key. Paste it in Stackroost › Settings › License. The app checks your plan offline and renews it in the background.';
+
+/** Questions before subscribing (or, in the free launch, starting); the first one starts open. */
+export function Faq({ free }: { free: boolean }) {
   return (
     <Container asChild>
       <section id="faq" className="pb-24">
         <div className="mb-7 flex flex-col gap-3.5">
           <Eyebrow>Questions</Eyebrow>
-          <SectionHeading>Before you subscribe.</SectionHeading>
+          <SectionHeading>{free ? 'Before you start.' : 'Before you subscribe.'}</SectionHeading>
         </div>
         <Accordion
           type="multiple"
           defaultValue={[FAQ[0]![0]]}
           className="grid grid-cols-[repeat(auto-fit,minmax(min(420px,100%),1fr))] items-start gap-3.5"
         >
-          {FAQ.map(([q, a]) => (
+          {FAQ.map(([q, a], i) => (
             <AccordionItem key={q} value={q} className="rounded-[22px] panel px-[22px] py-5">
               <AccordionTrigger>{q}</AccordionTrigger>
               <AccordionContent>
-                <p className="mt-3 mb-0 text-[15px] leading-[1.55] text-muted-foreground">{a}</p>
+                <p className="mt-3 mb-0 text-[15px] leading-[1.55] text-muted-foreground">
+                  {free && i === 0 ? FREE_ACTIVATE : a}
+                </p>
               </AccordionContent>
             </AccordionItem>
           ))}

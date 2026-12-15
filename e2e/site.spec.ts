@@ -55,6 +55,35 @@ test.describe('sign in', () => {
     await expect(page.getByText('Looking for your licence key?')).toBeVisible();
   });
 
+  test('the rider painting gallops where WebGL works', async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name === 'phone', 'Narrow screens hide the painting.');
+    await mockApi(page);
+    await page.goto('/login');
+    const painting = page.getByRole('region', { name: 'Ink painting of a rider' });
+    await expect(painting.locator('img')).toBeVisible();
+    const webgl = await page.evaluate(() => {
+      const canvas = document.createElement('canvas');
+      return !!(canvas.getContext('webgl2') ?? canvas.getContext('webgl'));
+    });
+    test.skip(!webgl, 'No WebGL in this browser: the still painting is all there is.');
+    await expect(painting.locator('canvas')).toHaveCSS('opacity', '1');
+  });
+
+  test('the rider painting stays still when motion is reduced', async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name === 'phone', 'Narrow screens hide the painting.');
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await mockApi(page);
+    await page.goto('/login');
+    const painting = page.getByRole('region', { name: 'Ink painting of a rider' });
+    await expect(painting.locator('img')).toBeVisible();
+    // Long enough for the animation to have started, were it going to: decoded, then 30 frames.
+    await painting.locator('img').evaluate(async (img: HTMLImageElement) => {
+      await img.decode();
+      for (let i = 0; i < 30; i++) await new Promise(requestAnimationFrame);
+    });
+    await expect(painting.locator('canvas')).toHaveCSS('opacity', '0');
+  });
+
   test('an off-site return path falls back to the account page', async ({ page }) => {
     await mockApi(page);
     await page.goto('/login?returnTo=%2F%2Fevil.example');
@@ -218,6 +247,20 @@ test.describe('pricing', () => {
       page.getByRole('row', { name: /^Terminal/ }).getByRole('img', { name: 'Included' })
     ).toHaveCount(2);
     await expect(page.getByText('[', { exact: false })).toHaveCount(0); // no design placeholders left
+  });
+
+  test('free launch: offers the free plan through sign-in, with nothing to buy', async ({ page }) => {
+    await mockApi(page, {
+      handlers: {
+        'GET /v1/plans': (r) =>
+          r.fulfill(json({ ...CATALOGUE, checkout: null, freeAccess: { plan: 'max' } })),
+      },
+    });
+    await page.goto('/pricing');
+    await expect(page.getByText('Free', { exact: true })).toBeVisible();
+    await expect(page.getByRole('button', { name: /Subscribe|Yearly/ })).toHaveCount(0);
+    await page.getByRole('link', { name: 'Get Max free' }).click();
+    await expect(page).toHaveURL(/\/login\?returnTo=%2Faccount$/);
   });
 
   test('signed out: Subscribe sends you to sign in, then back to checkout', async ({ page }) => {

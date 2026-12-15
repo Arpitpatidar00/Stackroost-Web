@@ -16,6 +16,7 @@ import type { AccountOverview, Catalogue, ChangePreview, Plan, Price } from '@/l
 import { CompareTable } from './compare-table';
 import { EveryPlan } from './every-plan';
 import { Faq } from './faq';
+import { FreeLaunchCard } from './free-launch-card';
 import { Licensing } from './licensing';
 import { PlanCard } from './plan-card';
 
@@ -37,7 +38,7 @@ const liveSubscription = (overview: AccountOverview | null) =>
     ? overview.subscription
     : null;
 
-/** `/pricing`: live plans and prices, checkout and plan switching. */
+/** `/pricing`: live plans and prices, checkout and plan switching; or the free launch plan. */
 export function PricingPage({ session: providedSession }: { session?: Session }) {
   const router = useRouter();
   const fallbackSession = useSession();
@@ -155,9 +156,10 @@ export function PricingPage({ session: providedSession }: { session?: Session })
   }, [catalogue, session.state, startCheckout]);
 
   const data = catalogue.state === 'ready' ? catalogue.data : null;
-  const plans = data ? plansFor(data.plans, interval) : [];
+  const freePlan = data?.plans.find((p) => p.key === data.freeAccess?.plan) ?? null;
+  const plans = data && !freePlan ? plansFor(data.plans, interval) : [];
   const saving = data ? yearlySavingPercent(data.plans) : null;
-  const hasYearly = data ? data.plans.some((p) => priceFor(p, 'year')) : true;
+  const hasYearly = data ? !freePlan && data.plans.some((p) => priceFor(p, 'year')) : true;
   const currencies = data
     ? [...new Set(data.plans.flatMap((p) => p.prices.map((x) => x.currency)))]
     : [];
@@ -174,8 +176,9 @@ export function PricingPage({ session: providedSession }: { session?: Session })
             you need.
           </h1>
           <Lead className="max-w-[620px]">
-            Your plan decides which modules are on. Subscribe, paste the key from your email into
-            Stackroost, and it checks your plan offline.
+            {freePlan
+              ? `Stackroost ${freePlan.name} is free during launch. Sign in, paste the key from your email into Stackroost, and every module it includes is on.`
+              : 'Your plan decides which modules are on. Subscribe, paste the key from your email into Stackroost, and it checks your plan offline.'}
           </Lead>
           {hasYearly && (
             <div
@@ -225,7 +228,13 @@ export function PricingPage({ session: providedSession }: { session?: Session })
               </Button>
             </div>
           )}
-          {data && plans.length === 0 && (
+          {freePlan && (
+            <>
+              <FreeLaunchCard plan={freePlan} signedIn={signedIn} />
+              <EveryPlan />
+            </>
+          )}
+          {data && !freePlan && plans.length === 0 && (
             <p className="my-4 text-center text-muted-foreground">
               No plans are on sale right now. Please check back soon.
             </p>
@@ -276,13 +285,13 @@ export function PricingPage({ session: providedSession }: { session?: Session })
         </section>
       </Container>
 
-      <Licensing topPlan={plans.at(-1)?.key ?? null} />
+      <Licensing topPlan={(freePlan ?? plans.at(-1))?.key ?? null} free={freePlan !== null} />
 
       {data && plans.length > 0 && (
         <CompareTable plans={plans} maxDevices={data.license.maxDevices} />
       )}
 
-      <Faq />
+      <Faq free={freePlan !== null} />
 
       <ClosingCta />
 
