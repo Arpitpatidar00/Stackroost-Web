@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { AppShell } from '@/components/layout/app-shell';
 import { LegalPage, type LegalSection } from '@/components/shared/legal-page';
 import { config } from '@/lib/config';
+import { Routes } from '@/lib/routes';
 
 export const metadata: Metadata = {
   title: 'Terms of Use — Stackroost',
@@ -105,7 +106,7 @@ export default function TermsPage() {
           ['Your stack stays yours', 'Commands and server actions run locally under your direct control.'],
         ]}
         sections={SECTIONS}
-        companion={{ href: '/privacy', label: 'Privacy Policy' }}
+        companion={{ href: Routes.Privacy, label: 'Privacy Policy' }}
       />
     </AppShell>
   );

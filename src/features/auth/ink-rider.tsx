@@ -147,7 +147,7 @@ export function InkRider({ ref }: { ref?: Ref<InkRiderHandle> }) {
     <section
       aria-label="Ink painting of a rider on a galloping horse"
       className={cn(
-        'relative min-h-[860px] min-w-0 flex-[1_1_560px] overflow-hidden rounded-[28px] lte-900:min-h-[540px]',
+        'relative min-h-[860px] min-w-0 flex-[1_1_560px] overflow-hidden rounded-[28px] lte-900:min-h-[540px] lg:min-h-0',
         failed && 'bg-[#ece8df]'
       )}
     >

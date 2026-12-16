@@ -1,3 +1,5 @@
+import { FeatureSection, sectionHref } from '@/lib/routes';
+
 export function FeaturesHero() {
   return (
     <section className="mx-auto my-0 flex max-w-[1200px] flex-col items-center gap-5 px-6 pt-20 pb-16 text-center">
@@ -13,35 +15,35 @@ export function FeaturesHero() {
       </p>
       <div className="mt-3 flex flex-wrap justify-center gap-2.5">
         <a
-          href="#local"
+          href={sectionHref(FeatureSection.Local)}
           className="inline-flex h-11 items-center gap-2.5 rounded-full border border-white/10 bg-white/6 px-[18px] text-[15px] text-foreground hover:bg-white/11 hover:text-foreground"
         >
           <span className="font-mono text-ember-light">01</span>Local development
           <span className="font-mono text-muted-foreground">7</span>
         </a>
         <a
-          href="#cloudgrp"
+          href={sectionHref(FeatureSection.CloudGroup)}
           className="inline-flex h-11 items-center gap-2.5 rounded-full border border-white/10 bg-white/6 px-[18px] text-[15px] text-foreground hover:bg-white/11 hover:text-foreground"
         >
           <span className="font-mono text-ember-light">02</span>Servers and cloud
           <span className="font-mono text-muted-foreground">5</span>
         </a>
         <a
-          href="#macgrp"
+          href={sectionHref(FeatureSection.MacGroup)}
           className="inline-flex h-11 items-center gap-2.5 rounded-full border border-white/10 bg-white/6 px-[18px] text-[15px] text-foreground hover:bg-white/11 hover:text-foreground"
         >
           <span className="font-mono text-ember-light">03</span>Your Mac
           <span className="font-mono text-muted-foreground">4</span>
         </a>
         <a
-          href="#toolsgrp"
+          href={sectionHref(FeatureSection.ToolsGroup)}
           className="inline-flex h-11 items-center gap-2.5 rounded-full border border-white/10 bg-white/6 px-[18px] text-[15px] text-foreground hover:bg-white/11 hover:text-foreground"
         >
           <span className="font-mono text-ember-light">04</span>Tools
           <span className="font-mono text-muted-foreground">5</span>
         </a>
         <a
-          href="#menubar"
+          href={sectionHref(FeatureSection.MenuBar)}
           className="inline-flex h-11 items-center gap-2.5 rounded-full border border-white/10 bg-white/6 px-[18px] text-[15px] text-foreground hover:bg-white/11 hover:text-foreground"
         >
           <span className="font-mono text-ember-light">05</span>Menu bar

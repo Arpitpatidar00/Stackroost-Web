@@ -11,6 +11,7 @@ import { useSession, type Session } from '@/lib/session';
 import { cn } from '@/lib/utils';
 import { AuthEyebrow, AuthShell } from './auth-shell';
 import type { InkRiderHandle } from './ink-rider';
+import { Routes } from '@/lib/routes';
 
 const EMAIL_SHAPE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -103,15 +104,15 @@ function SignInContent({ providedSession }: { providedSession?: Session }) {
     <AuthShell riderRef={rider}>
       <AuthEyebrow>Account · Sign in</AuthEyebrow>
       <div className="relative">
-        <h1 className="m-0 text-[76px] leading-[0.95] font-semibold tracking-[-0.045em]">
+        <h1 className="m-0 text-[76px] leading-[0.95] font-semibold tracking-[-0.045em] lg:text-[clamp(48px,7.5vh,76px)]">
           Welcome
           <br />
-          <span className="font-serif text-[92px] font-normal tracking-[-0.02em] italic">
+          <span className="relative inline-block font-serif text-[92px] font-normal tracking-[-0.02em] italic lg:text-[clamp(58px,9.1vh,92px)]">
             back.
+            <BrushUnderline />
           </span>
         </h1>
-        <BrushUnderline />
-        <p className="mt-[34px] mb-0 max-w-[400px] text-[17px] leading-[1.55] text-muted-foreground">
+        <p className="mt-[34px] mb-0 lg:mt-[clamp(14px,2.8vh,34px)] max-w-[400px] text-[17px] leading-[1.55] text-muted-foreground">
           Saddle up. Sign in to manage your licence, your Macs and billing.
         </p>
       </div>
@@ -124,14 +125,18 @@ function SignInContent({ providedSession }: { providedSession?: Session }) {
         </Banner>
       )}
 
-      <div className="flex flex-col gap-3.5">
+      <div className="flex flex-col gap-3.5 lg:gap-[clamp(8px,1.5vh,14px)]">
         <GoogleButton returnTo={returnTo} onAttention={(on) => rider.current?.setGallop(on)} />
-        <div className="my-2 flex items-center gap-3.5 text-[13px] text-faint">
+        <div className="my-2 flex items-center gap-3.5 text-[13px] text-faint lg:my-0">
           <span className="h-px flex-1 bg-foreground/16" />
           or with email
           <span className="h-px flex-1 bg-foreground/16" />
         </div>
-        <form onSubmit={(e) => void send(e)} noValidate className="flex flex-col gap-3.5">
+        <form
+          onSubmit={(e) => void send(e)}
+          noValidate
+          className="flex flex-col gap-3.5 lg:gap-[clamp(8px,1.5vh,14px)]"
+        >
           <Label
             htmlFor="email"
             className="font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase"
@@ -171,7 +176,7 @@ function SignInContent({ providedSession }: { providedSession?: Session }) {
             size="none"
             disabled={state.step === 'sending'}
             // The design kept the browser's own button padding here.
-            className={cn(bigPill, '[padding:revert]')}
+            className={cn(bigPill, '[padding:revert] lg:h-[clamp(44px,6vh,56px)]')}
           >
             {state.step === 'sending' ? (
               'Sending…'
@@ -194,34 +199,28 @@ function SignInContent({ providedSession }: { providedSession?: Session }) {
         </form>
       </div>
 
-      <div className="flex flex-col gap-4">
+      <div className="flex flex-col gap-4 lg:gap-[clamp(8px,1.6vh,16px)]">
         <p className="m-0 text-[14px] text-muted-foreground">
           New to Stackroost?{' '}
-          <Link href="/pricing" className={`font-medium text-foreground ${authLink}`}>
+          <Link href={Routes.Pricing} className={`font-medium text-foreground ${authLink}`}>
             Pick a plan
           </Link>{' '}
           — then sign in with the same email.
         </p>
-        <div className="flex items-start gap-3 border-t border-dashed border-foreground/18 pt-4">
+        <div className="flex items-start gap-3 border-t border-dashed border-foreground/18 pt-4 lg:pt-[clamp(8px,1.6vh,16px)]">
           <KeyIcon />
           <span className="text-[14px] leading-[1.5] text-muted-foreground">
-            <b className="font-semibold text-foreground">Looking for your licence key?</b> It’s in your
-            account after you sign in, and in the email we sent when you subscribed.
+            <b className="font-semibold text-foreground">Looking for your licence key?</b> It’s in
+            your account after you sign in, and in the email we sent when you subscribed.
           </span>
         </div>
         <p className="m-0 text-[12px] text-faint">
           By continuing you agree to the{' '}
-          <Link
-            href="/terms"
-            className={`text-muted-foreground ${authLink}`}
-          >
+          <Link href={Routes.Terms} className={`text-muted-foreground ${authLink}`}>
             Terms
           </Link>{' '}
           and{' '}
-          <Link
-            href="/privacy"
-            className={`text-muted-foreground ${authLink}`}
-          >
+          <Link href={Routes.Privacy} className={`text-muted-foreground ${authLink}`}>
             Privacy Policy
           </Link>
           .
@@ -259,7 +258,7 @@ function GoogleButton({
       onMouseLeave={() => onAttention(false)}
       onFocus={() => onAttention(true)}
       onBlur={() => onAttention(false)}
-      className="flex h-[61px] items-center justify-center gap-3 rounded-full border-[1.5px] border-foreground/30 bg-[#1c191d] text-[16px] font-medium text-foreground transition-[background-color,border-color] duration-200 ease-[ease] hover:border-foreground/75 hover:bg-[#242025] hover:text-foreground focus-visible:border-foreground/75 focus-visible:bg-[#242025]"
+      className="flex h-[61px] items-center lg:h-[clamp(46px,6.5vh,61px)] justify-center gap-3 rounded-full border-[1.5px] border-foreground/30 bg-[#1c191d] text-[16px] font-medium text-foreground transition-[background-color,border-color] duration-200 ease-[ease] hover:border-foreground/75 hover:bg-[#242025] hover:text-foreground focus-visible:border-foreground/75 focus-visible:bg-[#242025]"
     >
       <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true">
         <path
@@ -290,7 +289,7 @@ function BrushUnderline() {
       viewBox="0 0 300 40"
       preserveAspectRatio="none"
       aria-hidden="true"
-      className="absolute top-[158px] -left-1.5 h-[22px] w-[196px] overflow-visible"
+      className="absolute top-[calc(100%-0.02em)] left-[-0.065em] h-[0.24em] w-[2.13em] overflow-visible"
     >
       <path
         d="M4 26 C 70 14, 150 10, 296 18"

@@ -1,6 +1,11 @@
+import { FeatureSection } from '@/lib/routes';
+
 export function FeaturesMenuBar() {
   return (
-    <section id="menubar" className="mx-auto max-w-[1200px] scroll-mt-20 px-6 pb-[88px]">
+    <section
+      id={FeatureSection.MenuBar}
+      className="mx-auto max-w-[1200px] scroll-mt-20 px-6 pb-[88px]"
+    >
       <div className="mb-7 flex flex-wrap items-start gap-x-7 gap-y-4 border-t border-white/8 pt-7">
         <span className="w-10 pt-3 font-mono text-[14px] text-ember-light">05</span>
         <div className="flex flex-[1_1_420px] flex-col gap-2.5">
@@ -43,7 +48,7 @@ export function FeaturesMenuBar() {
           </div>
         </article>
         <article
-          id="shortcuts"
+          id={FeatureSection.Shortcuts}
           className="col-span-3 flex min-w-0 scroll-mt-[90px] flex-col gap-2.5 rounded-card p-[22px] glass lte-900:col-span-6!"
         >
           <div className="flex items-center gap-2.5">

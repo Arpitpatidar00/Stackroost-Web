@@ -7,6 +7,7 @@ import { Card, CardDescription, CardTitle } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
 import { ApiError, signInPath, type PageMeta } from '@/lib/api';
 import { cn } from '@/lib/utils';
+import { Routes } from '@/lib/routes';
 
 export interface Problem {
   code: string;
@@ -122,7 +123,10 @@ export function ErrorNote({ problem, onRetry }: { problem: Problem | null; onRet
     <p role="alert" className="m-0 text-[14px] text-destructive">
       {problem.message}{' '}
       {problem.code === 'REAUTH_REQUIRED' ? (
-        <a href={signInPath('/admin')} className="text-foreground underline hover:text-foreground">
+        <a
+          href={signInPath(Routes.Admin)}
+          className="text-foreground underline hover:text-foreground"
+        >
           Sign in again
         </a>
       ) : (

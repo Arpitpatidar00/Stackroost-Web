@@ -19,6 +19,7 @@ import { Faq } from './faq';
 import { FreeLaunchCard } from './free-launch-card';
 import { Licensing } from './licensing';
 import { PlanCard } from './plan-card';
+import { Routes } from '@/lib/routes';
 
 type Load<T> =
   { state: 'loading' } | { state: 'error'; message: string } | { state: 'ready'; data: T };
@@ -122,7 +123,7 @@ export function PricingPage({ session: providedSession }: { session?: Session })
     try {
       await api('/v1/billing/subscription/change', { body: { priceId: change.price.priceId } });
       setChange(null);
-      router.push('/account?changed=1');
+      router.push(`${Routes.Account}?changed=1`);
     } catch (e) {
       setChangeError(errorMessage(e));
     } finally {
@@ -134,7 +135,7 @@ export function PricingPage({ session: providedSession }: { session?: Session })
     if (session.state === 'loading') return;
     if (session.state === 'anonymous') {
       // Sign in, then come back here and continue straight to checkout.
-      router.push(signInPath(`/pricing?checkout=${encodeURIComponent(price.priceId)}`));
+      router.push(signInPath(`${Routes.Pricing}?checkout=${encodeURIComponent(price.priceId)}`));
       return;
     }
     if (liveSubscription(overview)) void previewChange(plan, price);
@@ -147,7 +148,7 @@ export function PricingPage({ session: providedSession }: { session?: Session })
     const params = new URLSearchParams(location.search);
     const priceId = params.get('checkout');
     if (!priceId) return;
-    history.replaceState(null, '', '/pricing');
+    history.replaceState(null, '', Routes.Pricing);
     const plan = catalogue.data.plans.find((p) => p.prices.some((x) => x.priceId === priceId));
     const price = plan?.prices.find((x) => x.priceId === priceId);
     if (!plan || !price) return;
@@ -210,7 +211,7 @@ export function PricingPage({ session: providedSession }: { session?: Session })
               role="alert"
               className="m-0 mb-5 rounded-[18px] border border-ember/40 bg-card px-5 py-3.5 text-[15px] text-foreground shadow-panel"
             >
-              {error} {current && <Link href="/account">Go to your account ›</Link>}
+              {error} {current && <Link href={Routes.Account}>Go to your account ›</Link>}
             </p>
           )}
 

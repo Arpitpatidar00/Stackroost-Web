@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { config } from '@/lib/config';
+import { Routes } from '@/lib/routes';
 
 export function FeaturesClosingCta() {
   return (
@@ -39,7 +40,7 @@ export function FeaturesClosingCta() {
             Download for macOS
           </a>
           <Link
-            href="/pricing"
+            href={Routes.Pricing}
             className="inline-flex h-13 items-center rounded-full border-[0.5px] border-ink/15 bg-white/55 px-7 py-0 text-[16px] font-medium text-ink"
           >
             See plans

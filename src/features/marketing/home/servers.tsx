@@ -1,8 +1,9 @@
 import Link from 'next/link';
+import { FeatureSection, HomeSection, Routes, routeTo } from '@/lib/routes';
 
 export function HomeServers() {
   return (
-    <section id="servers" className="mx-auto my-0 max-w-[1200px] px-6 pt-0 pb-24">
+    <section id={HomeSection.Servers} className="mx-auto my-0 max-w-[1200px] scroll-mt-[96px] px-6 pt-0 pb-24">
       <div className="mb-9 flex flex-wrap items-end gap-x-16 gap-y-6">
         <div className="flex flex-[1_1_460px] flex-col gap-4">
           <p className="m-0 text-[17px] font-medium text-ember-light">Servers</p>
@@ -276,7 +277,10 @@ export function HomeServers() {
           </div>
         </div>
       </div>
-      <Link href="/features#servers" className="mt-7 inline-block text-[17px]">
+      <Link
+        href={routeTo(Routes.Features, FeatureSection.Servers)}
+        className="mt-7 inline-block text-[17px]"
+      >
         Learn more about Servers ›
       </Link>
     </section>

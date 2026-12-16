@@ -6,6 +6,7 @@ import { api } from '@/lib/api';
 import { config } from '@/lib/config';
 import { resetSession, type Session } from '@/lib/session';
 import { cn } from '@/lib/utils';
+import { Routes } from '@/lib/routes';
 
 export interface NavItem {
   code: string;
@@ -75,7 +76,7 @@ export function RotaryNav({
       await api('/v1/auth/logout', { method: 'POST' });
     } finally {
       resetSession();
-      window.location.assign('/');
+      window.location.assign(Routes.Home);
     }
   };
 
@@ -144,7 +145,11 @@ export function RotaryNav({
                 <Link
                   href={item.href}
                   aria-current={item.match === path ? 'page' : undefined}
-                  onFocus={() => setActiveIdx(idx)}
+                  // Keyboard focus only: a mouse press also focuses the link, and turning the dial
+                  // then would move the item out from under the pointer before the click lands.
+                  onFocus={(e) => {
+                    if (e.currentTarget.matches(':focus-visible')) setActiveIdx(idx);
+                  }}
                   onClick={onClose}
                   className={cn(
                     'flex -translate-x-full -translate-y-1/2 flex-col items-end gap-[5px] rounded-full px-3 py-2 text-right whitespace-nowrap text-muted-foreground transition-[color,background] duration-[140ms] ease-[ease] hover:text-foreground',
@@ -235,7 +240,7 @@ export function RotaryNav({
             </div>
           ) : (
             <Link
-              href="/login"
+              href={Routes.Login}
               onClick={onClose}
               className="inline-flex h-[42px] items-center rounded-full border border-white/18 bg-white/5 px-[18px] text-[14px] font-medium text-foreground hover:bg-white/10 hover:text-foreground paper:border-ink/22 paper:bg-paper-card/72 paper:hover:bg-paper-card"
             >

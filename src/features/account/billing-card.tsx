@@ -1,9 +1,9 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Muted } from '@/components/shared/page';
 import { Badge } from '@/components/ui/badge';
-import { Card, CardTitle } from '@/components/ui/card';
+import { Card, CardDescription, CardTitle } from '@/components/ui/card';
 import {
   Table,
   TableBody,
@@ -16,6 +16,12 @@ import { ApiError, api } from '@/lib/api';
 import { longDate, money } from '@/lib/format';
 import type { Invoice, Invoices } from '@/lib/types';
 import { PortalButton } from './parts';
+import { AccountSection } from '@/lib/routes';
+
+export type InvoicesState =
+  | { state: 'loading' }
+  | { state: 'error' }
+  | { state: 'ready'; data: Invoices };
 
 const errorMessage = (e: unknown) =>
   e instanceof ApiError ? e.message : 'Something went wrong. Please try again.';
@@ -29,34 +35,23 @@ const INVOICE_STATUS: Record<
   past_due: { label: 'Past due', tone: 'destructive' },
 };
 
-const textButton = 'cursor-pointer border-none bg-none p-0 text-[14px] text-ember-light';
+const textButton =
+  'cursor-pointer border-none bg-transparent p-0 text-[14px] text-ember-light hover:underline';
 
 /** Recent invoices and the card on file (live from Paddle via the API); everything else is in the portal. */
 export function BillingCard({
+  invoicesState,
   hasSubscription,
   portalBusy,
   onPortal,
 }: {
+  invoicesState: InvoicesState;
   hasSubscription: boolean;
   portalBusy: boolean;
   onPortal: () => void;
 }) {
-  const [state, setState] = useState<
-    { state: 'loading' } | { state: 'error' } | { state: 'ready'; data: Invoices }
-  >({ state: 'loading' });
   const [opening, setOpening] = useState<string | null>(null);
   const [pdfError, setPdfError] = useState<string | null>(null);
-
-  useEffect(() => {
-    let live = true;
-    api<Invoices>('/v1/billing/invoices').then(
-      (data) => live && setState({ state: 'ready', data }),
-      () => live && setState({ state: 'error' })
-    );
-    return () => {
-      live = false;
-    };
-  }, []);
 
   const openPdf = async (id: string) => {
     // Open the tab now, inside the click, so popup blockers allow it; point it at the PDF when the link arrives.
@@ -79,16 +74,19 @@ export function BillingCard({
     }
   };
 
-  const card = state.state === 'ready' ? state.data.card : null;
-  const invoices = state.state === 'ready' ? state.data.invoices : [];
+  const card = invoicesState.state === 'ready' ? invoicesState.data.card : null;
+  const invoices = invoicesState.state === 'ready' ? invoicesState.data.invoices : [];
 
   return (
-    <Card asChild>
-      <section id="billing">
-        <div className="flex flex-wrap items-center gap-3">
-          <CardTitle>Billing</CardTitle>
+    <Card asChild className="gap-5">
+      <section data-account-section={AccountSection.Billing} aria-label="Billing">
+        <div className="flex flex-wrap items-start gap-3">
+          <div className="flex flex-col gap-1">
+            <CardTitle>Billing</CardTitle>
+            <CardDescription>Payment method on file and your recent invoices.</CardDescription>
+          </div>
           {card ? (
-            <span className="ml-auto flex items-center gap-2.5 rounded-[14px] bg-white/5 px-3.5 py-2">
+            <span className="ml-auto flex items-center gap-2.5 rounded-[14px] border border-white/8 bg-white/5 px-3.5 py-2">
               <span className="rounded-[6px] bg-white/10 px-2 py-[3px] font-mono text-[11px] uppercase">
                 {card.brand.replace(/_/g, ' ')}
               </span>
@@ -110,12 +108,12 @@ export function BillingCard({
             {pdfError}
           </p>
         )}
-        {state.state === 'loading' && (
+        {invoicesState.state === 'loading' && (
           <Muted asChild className="m-0 text-[15px]">
             <p>Loading invoices…</p>
           </Muted>
         )}
-        {state.state === 'error' && (
+        {invoicesState.state === 'error' && (
           <Muted asChild className="m-0 text-[15px] leading-[1.55]">
             <p>
               Your invoices couldn’t be loaded right now.
@@ -123,14 +121,16 @@ export function BillingCard({
             </p>
           </Muted>
         )}
-        {state.state === 'ready' && invoices.length === 0 && (
-          <Muted asChild className="m-0 text-[15px]">
-            <p>No invoices yet.</p>
-          </Muted>
+        {invoicesState.state === 'ready' && invoices.length === 0 && (
+          <div className="rounded-[20px] border border-dashed border-white/12 bg-white/[0.02] p-5">
+            <Muted asChild className="m-0 text-[15px]">
+              <p>No invoices yet.</p>
+            </Muted>
+          </div>
         )}
         {invoices.length > 0 && (
           <Table
-            containerClassName="rounded-[18px] border border-white/8"
+            containerClassName="rounded-[18px] border border-white/8 bg-white/[0.02]"
             className="min-w-[560px]"
           >
             <TableHeader>

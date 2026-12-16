@@ -1,3 +1,5 @@
+import { Routes } from '@/lib/routes';
+
 /** What the Mac app puts in the `/connect` link it opens. */
 export interface ConnectRequest {
   /** Where the app listens on this Mac (127.0.0.1). */
@@ -22,7 +24,7 @@ export function parseConnectRequest(params: Pick<URLSearchParams, 'get'>): Conne
 
 /** This page again, e.g. after signing in. */
 export const connectPath = ({ port, state, challenge }: ConnectRequest) =>
-  `/connect?${new URLSearchParams({ port: String(port), state, challenge }).toString()}`;
+  `${Routes.Connect}?${new URLSearchParams({ port: String(port), state, challenge }).toString()}`;
 
 /** Only ever this Mac: the host is fixed, so a crafted link can't send the code elsewhere. */
 export const appCallbackUrl = ({ port, state }: ConnectRequest, code: string) =>

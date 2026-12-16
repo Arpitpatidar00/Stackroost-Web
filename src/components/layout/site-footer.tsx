@@ -5,6 +5,7 @@ import type { ReactNode } from 'react';
 import { versionLine } from '@/components/shared/closing-cta';
 import { config } from '@/lib/config';
 import { cn } from '@/lib/utils';
+import { Routes } from '@/lib/routes';
 
 /** Per-theme strengths of the brush, watermark and mark (colours come from the theme tokens). */
 const OPACITY = {
@@ -117,38 +118,50 @@ export function SiteFooter({
       </div>
 
       <nav aria-label="Footer" className="mt-12 flex flex-wrap justify-center gap-x-12 gap-y-4">
-        <FooterLink href="/features">Features</FooterLink>
-        <FooterLink href="/pricing">Pricing</FooterLink>
+        <FooterLink href={Routes.Features}>Features</FooterLink>
+        <FooterLink href={Routes.Pricing}>Pricing</FooterLink>
         <a
           href={config.downloadUrl}
           className="text-[15px] text-foreground hover:text-foreground hover:opacity-60"
         >
           Download
         </a>
-        <FooterLink href="/#resources">Docs</FooterLink>
-        <FooterLink href="/account">Account</FooterLink>
+        <FooterLink href={Routes.Docs}>Docs</FooterLink>
+        <FooterLink href={Routes.Account}>Account</FooterLink>
       </nav>
 
       <div className="mt-7 flex justify-center gap-3.5">
-        <Link href="/#resources" aria-label="Stackroost on GitHub" className={roundLink}>
+        <a href={config.repoUrl} aria-label="Stackroost on GitHub" className={roundLink}>
           <LineIcon>
             <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
             <path d="M9 18c-4.51 2-5-2-7-2" />
           </LineIcon>
-        </Link>
-        <Link href="/#resources" aria-label="Email Stackroost support" className={roundLink}>
-          <LineIcon>
-            <rect x="2" y="4" width="20" height="16" rx="2" />
-            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-          </LineIcon>
-        </Link>
+        </a>
+        {config.supportEmail && (
+          <a
+            href={`mailto:${config.supportEmail}`}
+            aria-label="Email Stackroost support"
+            className={roundLink}
+          >
+            <LineIcon>
+              <rect x="2" y="4" width="20" height="16" rx="2" />
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+            </LineIcon>
+          </a>
+        )}
       </div>
 
       <div className="mt-7 flex justify-center gap-8">
-        <Link href="/terms" className="text-[13px] text-muted-foreground hover:text-foreground">
+        <Link
+          href={Routes.Terms}
+          className="text-[13px] text-muted-foreground hover:text-foreground"
+        >
           Terms of Use
         </Link>
-        <Link href="/privacy" className="text-[13px] text-muted-foreground hover:text-foreground">
+        <Link
+          href={Routes.Privacy}
+          className="text-[13px] text-muted-foreground hover:text-foreground"
+        >
           Privacy Policy
         </Link>
       </div>

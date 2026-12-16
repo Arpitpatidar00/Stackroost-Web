@@ -9,6 +9,7 @@ import { appCallbackUrl, connectPath, parseConnectRequest } from '@/lib/connectA
 import { useSession } from '@/lib/session';
 import { AuthEyebrow, AuthShell } from './auth-shell';
 import { authLink, bigPill, errorMessage } from './sign-in-page';
+import { Routes } from '@/lib/routes';
 
 const title = 'm-0 text-[56px] leading-none font-semibold tracking-[-0.04em]';
 const serif = 'font-serif text-[64px] font-normal italic';
@@ -39,7 +40,7 @@ function ConnectApp() {
   const [error, setError] = useState<{ message: string; needsPlan: boolean } | null>(null);
 
   const signInFirst = !status && request && session.state === 'anonymous';
-  const returnTo = request ? connectPath(request) : '/account';
+  const returnTo = request ? connectPath(request) : Routes.Account;
   useEffect(() => {
     if (signInFirst) window.location.replace(signInPath(returnTo));
   }, [signInFirst, returnTo]);
@@ -107,7 +108,7 @@ function ConnectApp() {
         <p role="alert" className="m-0 text-[15px] leading-[1.5] text-destructive">
           {error.message}{' '}
           {error.needsPlan && (
-            <Link href="/pricing" className={`text-foreground ${authLink}`}>
+            <Link href={Routes.Pricing} className={`text-foreground ${authLink}`}>
               See plans
             </Link>
           )}

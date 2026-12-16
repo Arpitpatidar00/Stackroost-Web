@@ -1,4 +1,5 @@
 import { config } from './config';
+import { Routes } from '@/lib/routes';
 
 /** A backend error envelope: `{ success: false, error: { code, message } }`. */
 export class ApiError extends Error {
@@ -81,8 +82,8 @@ export const signInUrl = (returnTo: string) =>
 export const safeReturnTo = (raw: string | null | undefined) =>
   raw && raw.startsWith('/') && !raw.startsWith('//') && !raw.includes('\\')
     ? raw.slice(0, 512)
-    : '/account';
+    : Routes.Account;
 
 /** This site's sign-in page (Google or an emailed link), coming back to `returnTo`. */
 export const signInPath = (returnTo: string) =>
-  `/login?returnTo=${encodeURIComponent(safeReturnTo(returnTo))}`;
+  `${Routes.Login}?returnTo=${encodeURIComponent(safeReturnTo(returnTo))}`;

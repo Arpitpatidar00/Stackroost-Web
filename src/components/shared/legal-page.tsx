@@ -3,6 +3,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Container, Eyebrow, Lead, ModuleChip, SectionHeading } from './page';
+import { Routes } from '@/lib/routes';
 
 export interface LegalSection {
   id: string;
@@ -20,7 +21,7 @@ interface LegalPageProps {
   summaryTitle: string;
   summaryPoints: [string, string][];
   sections: LegalSection[];
-  companion: { href: '/terms' | '/privacy'; label: string };
+  companion: { href: Routes.Terms | Routes.Privacy; label: string };
 }
 
 /** Shared editorial layout for legal documents (/terms, /privacy). */
@@ -52,8 +53,8 @@ export function LegalPage({
           <div className="mt-1 flex flex-wrap gap-2.5">
             {[
               { href: companion.href, label: `Read ${companion.label} ›` },
-              { href: '/pricing', label: 'Pricing & plans' },
-              { href: '/account', label: 'Manage account' },
+              { href: Routes.Pricing, label: 'Pricing & plans' },
+              { href: Routes.Account, label: 'Manage account' },
             ].map((l) => (
               <Button
                 key={l.href}
