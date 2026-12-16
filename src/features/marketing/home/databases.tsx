@@ -1,6 +1,8 @@
+import { HomeSection } from '@/lib/routes';
+
 export function HomeDatabases() {
   return (
-    <section id="databases" className="mx-auto my-0 max-w-[1200px] px-6 pt-0 pb-24">
+    <section id={HomeSection.Databases} className="mx-auto my-0 max-w-[1200px] scroll-mt-[96px] px-6 pt-0 pb-24">
       <div className="mb-9 flex flex-col items-center gap-4.5 text-center">
         <p className="m-0 text-[17px] font-medium text-ember-light">Databases</p>
         <h2 className="m-0 text-[length:clamp(36px,5vw,64px)] leading-[1.04] font-semibold tracking-[-0.035em]">

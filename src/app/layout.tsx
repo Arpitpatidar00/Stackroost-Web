@@ -3,6 +3,7 @@ import '@fontsource/geist-mono/400.css';
 import '@fontsource/geist-mono/500.css';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
+import { SamePageLinks } from '@/components/layout/same-page-links';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -15,7 +16,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <SamePageLinks />
+        {children}
+      </body>
     </html>
   );
 }

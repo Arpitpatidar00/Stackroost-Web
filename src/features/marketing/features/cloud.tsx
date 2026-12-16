@@ -1,6 +1,11 @@
+import { FeatureSection } from '@/lib/routes';
+
 export function FeaturesCloud() {
   return (
-    <section id="cloudgrp" className="mx-auto max-w-[1200px] scroll-mt-20 px-6 pb-[88px]">
+    <section
+      id={FeatureSection.CloudGroup}
+      className="mx-auto max-w-[1200px] scroll-mt-20 px-6 pb-[88px]"
+    >
       <div className="mb-7 flex flex-wrap items-start gap-x-7 gap-y-4 border-t border-white/8 pt-7">
         <span className="w-10 pt-3 font-mono text-[14px] text-ember-light">02</span>
         <div className="flex flex-[1_1_420px] flex-col gap-2.5">
@@ -15,7 +20,7 @@ export function FeaturesCloud() {
       </div>
       <div className="grid grid-cols-6 gap-4">
         <article
-          id="servers"
+          id={FeatureSection.Servers}
           className="col-span-4 flex min-w-0 scroll-mt-[90px] flex-col gap-2.5 overflow-hidden rounded-card border border-white/9 bg-[#18151A] p-0 lte-900:col-span-6!"
         >
           <div className="flex flex-wrap items-end gap-x-8 gap-y-2 px-6.5 pt-6 pb-0">
@@ -164,7 +169,7 @@ export function FeaturesCloud() {
           </div>
         </article>
         <article
-          id="tunnels"
+          id={FeatureSection.Tunnels}
           className="col-span-2 flex min-w-0 scroll-mt-[90px] flex-col gap-2.5 rounded-card p-[22px] glass lte-900:col-span-6!"
         >
           <div className="flex items-center gap-2.5">
@@ -228,7 +233,7 @@ export function FeaturesCloud() {
           </div>
         </article>
         <article
-          id="backups"
+          id={FeatureSection.Backups}
           className="col-span-2 flex min-w-0 scroll-mt-[90px] flex-col gap-2.5 rounded-card p-[22px] glass lte-900:col-span-6!"
         >
           <div className="flex items-center gap-2.5">
@@ -300,7 +305,7 @@ export function FeaturesCloud() {
           </div>
         </article>
         <article
-          id="cloud"
+          id={FeatureSection.Cloud}
           className="col-span-2 flex min-w-0 scroll-mt-[90px] flex-col gap-2.5 rounded-card p-[22px] glass lte-900:col-span-6!"
         >
           <div className="flex items-center gap-2.5">
@@ -370,7 +375,7 @@ export function FeaturesCloud() {
           </div>
         </article>
         <article
-          id="domains"
+          id={FeatureSection.Domains}
           className="col-span-2 flex min-w-0 scroll-mt-[90px] flex-col gap-2.5 rounded-card p-[22px] glass lte-900:col-span-6!"
         >
           <div className="flex items-center gap-2.5">

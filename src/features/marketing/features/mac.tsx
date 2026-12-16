@@ -1,6 +1,11 @@
+import { FeatureSection } from '@/lib/routes';
+
 export function FeaturesMac() {
   return (
-    <section id="macgrp" className="mx-auto max-w-[1200px] scroll-mt-20 px-6 pb-[88px]">
+    <section
+      id={FeatureSection.MacGroup}
+      className="mx-auto max-w-[1200px] scroll-mt-20 px-6 pb-[88px]"
+    >
       <div className="mb-7 flex flex-wrap items-start gap-x-7 gap-y-4 border-t border-white/8 pt-7">
         <span className="w-10 pt-3 font-mono text-[14px] text-ember-light">03</span>
         <div className="flex flex-[1_1_420px] flex-col gap-2.5">
@@ -15,7 +20,7 @@ export function FeaturesMac() {
       </div>
       <div className="grid grid-cols-6 gap-4">
         <article
-          id="doctor"
+          id={FeatureSection.Doctor}
           className="col-span-3 flex min-w-0 scroll-mt-[90px] flex-col gap-2.5 rounded-card border-none bg-ember p-[22px] text-[#1a0f08] lte-900:col-span-6!"
         >
           <div className="flex items-center gap-2.5">
@@ -85,7 +90,7 @@ export function FeaturesMac() {
           </div>
         </article>
         <article
-          id="storage"
+          id={FeatureSection.Storage}
           className="col-span-3 flex min-w-0 scroll-mt-[90px] flex-col gap-2.5 rounded-card p-[22px] glass lte-900:col-span-6!"
         >
           <div className="flex items-center gap-2.5">
@@ -169,7 +174,7 @@ export function FeaturesMac() {
           </div>
         </article>
         <article
-          id="memory"
+          id={FeatureSection.Memory}
           className="col-span-2 flex min-w-0 scroll-mt-[90px] flex-col gap-2.5 rounded-card p-[22px] glass lte-900:col-span-6!"
         >
           <div className="flex items-center gap-2.5">
@@ -233,7 +238,7 @@ export function FeaturesMac() {
           </div>
         </article>
         <article
-          id="network"
+          id={FeatureSection.Network}
           className="col-span-2 flex min-w-0 scroll-mt-[90px] flex-col gap-2.5 rounded-card p-[22px] glass lte-900:col-span-6!"
         >
           <div className="flex items-center gap-2.5">
@@ -300,7 +305,7 @@ export function FeaturesMac() {
           </div>
         </article>
         <article
-          id="devices"
+          id={FeatureSection.Devices}
           className="col-span-2 flex min-w-0 scroll-mt-[90px] flex-col gap-2.5 rounded-card p-[22px] glass lte-900:col-span-6!"
         >
           <div className="flex items-center gap-2.5">

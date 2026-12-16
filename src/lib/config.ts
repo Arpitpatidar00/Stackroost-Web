@@ -8,7 +8,11 @@ export const config = {
   downloadUrl:
     process.env.NEXT_PUBLIC_DOWNLOAD_URL ||
     'https://github.com/Arpitpatidar00/Stackroost/releases/latest',
+  /** The app's public source repository. */
+  repoUrl: process.env.NEXT_PUBLIC_REPO_URL || 'https://github.com/Arpitpatidar00/Stackroost',
   company: process.env.NEXT_PUBLIC_COMPANY_NAME || 'Stackroost',
+  /** Where support email goes (footer, home page, docs). */
+  supportEmail: process.env.NEXT_PUBLIC_SUPPORT_EMAIL || 'stackroost.app@gmail.com',
   /** Support reply time in working days; the promise is omitted when unset. */
   supportDays: process.env.NEXT_PUBLIC_SUPPORT_DAYS ?? '',
   /** Size of the .dmg in MB; omitted when unset. */

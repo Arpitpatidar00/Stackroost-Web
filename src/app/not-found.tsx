@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { AppShell } from '@/components/layout/app-shell';
 import { Button } from '@/components/ui/button';
+import { Routes } from '@/lib/routes';
 
 export const metadata: Metadata = {
   title: 'Page not found — Stackroost',
@@ -16,7 +17,7 @@ export default function NotFound() {
           This page doesn’t exist
         </h1>
         <Button asChild size="lg">
-          <Link href="/">Back to home</Link>
+          <Link href={Routes.Home}>Back to home</Link>
         </Button>
       </div>
     </AppShell>

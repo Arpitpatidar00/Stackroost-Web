@@ -12,8 +12,17 @@ export default defineConfig({
     trace: 'retain-on-failure',
   },
   projects: [
-    { name: 'desktop', use: { ...devices['Desktop Safari'], viewport: { width: 1440, height: 900 } } },
+    {
+      name: 'desktop',
+      use: { ...devices['Desktop Safari'], viewport: { width: 1440, height: 900 } },
+    },
     { name: 'phone', use: { ...devices['iPhone 13'] } },
+    // Chrome focuses a link on mouse press and Safari doesn't: tests tagged @chrome cover that.
+    {
+      name: 'desktop-chrome',
+      use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 } },
+      grep: /@chrome/,
+    },
   ],
   webServer: {
     command: 'npx next dev --port 3100',

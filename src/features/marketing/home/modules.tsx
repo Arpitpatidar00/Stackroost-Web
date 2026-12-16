@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { FeatureSection, Routes, routeTo } from '@/lib/routes';
 
 export function HomeModules() {
   return (
@@ -11,7 +12,7 @@ export function HomeModules() {
           </h2>
         </div>
         <Link
-          href="/features"
+          href={Routes.Features}
           className="inline-flex h-11 items-center rounded-full border border-white/14 px-5.5 py-0 text-[15px] text-foreground"
         >
           See every feature ›
@@ -25,7 +26,7 @@ export function HomeModules() {
           </div>
           <div className="flex flex-wrap gap-2">
             <Link
-              href="/features#services"
+              href={routeTo(Routes.Features, FeatureSection.Services)}
               title="Services, packages, sessions"
               className="inline-flex h-[34px] items-center gap-2 rounded-full border-[0.5px] border-white/12 bg-white/6 py-0 pr-3 pl-1.5 text-[14px] font-medium text-foreground"
             >
@@ -47,7 +48,7 @@ export function HomeModules() {
               Homebrew
             </Link>
             <Link
-              href="/features#ports"
+              href={routeTo(Routes.Features, FeatureSection.Ports)}
               title="Detached processes, kill safely"
               className="inline-flex h-[34px] items-center gap-2 rounded-full border-[0.5px] border-white/12 bg-white/6 py-0 pr-3 pl-1.5 text-[14px] font-medium text-foreground"
             >
@@ -72,7 +73,7 @@ export function HomeModules() {
               Ports
             </Link>
             <Link
-              href="/features#docker"
+              href={routeTo(Routes.Features, FeatureSection.Docker)}
               title="Containers, compose, live logs"
               className="inline-flex h-[34px] items-center gap-2 rounded-full border-[0.5px] border-white/12 bg-white/6 py-0 pr-3 pl-1.5 text-[14px] font-medium text-foreground"
             >
@@ -96,7 +97,7 @@ export function HomeModules() {
               Docker
             </Link>
             <Link
-              href="/features#databases"
+              href={routeTo(Routes.Features, FeatureSection.Databases)}
               title="Read-only client, schema map"
               className="inline-flex h-[34px] items-center gap-2 rounded-full border-[0.5px] border-white/12 bg-white/6 py-0 pr-3 pl-1.5 text-[14px] font-medium text-foreground"
             >
@@ -120,7 +121,7 @@ export function HomeModules() {
               Databases
             </Link>
             <Link
-              href="/features#kafka"
+              href={routeTo(Routes.Features, FeatureSection.Kafka)}
               title="Topics, consumer lag, messages"
               className="inline-flex h-[34px] items-center gap-2 rounded-full border-[0.5px] border-white/12 bg-white/6 py-0 pr-3 pl-1.5 text-[14px] font-medium text-foreground"
             >
@@ -146,7 +147,7 @@ export function HomeModules() {
               Kafka
             </Link>
             <Link
-              href="/features#projects"
+              href={routeTo(Routes.Features, FeatureSection.Projects)}
               title="Git status, workspaces, PRs"
               className="inline-flex h-[34px] items-center gap-2 rounded-full border-[0.5px] border-white/12 bg-white/6 py-0 pr-3 pl-1.5 text-[14px] font-medium text-foreground"
             >
@@ -168,7 +169,7 @@ export function HomeModules() {
               Projects
             </Link>
             <Link
-              href="/features#releases"
+              href={routeTo(Routes.Features, FeatureSection.Releases)}
               title="Versions, builds, Fastlane"
               className="inline-flex h-[34px] items-center gap-2 rounded-full border-[0.5px] border-white/12 bg-white/6 py-0 pr-3 pl-1.5 text-[14px] font-medium text-foreground"
             >
@@ -199,7 +200,7 @@ export function HomeModules() {
           </div>
           <div className="flex flex-wrap gap-2">
             <Link
-              href="/features#servers"
+              href={routeTo(Routes.Features, FeatureSection.Servers)}
               title="SSH health, issues, containers"
               className="inline-flex h-[34px] items-center gap-2 rounded-full border-[0.5px] border-white/12 bg-white/6 py-0 pr-3 pl-1.5 text-[14px] font-medium text-foreground"
             >
@@ -224,7 +225,7 @@ export function HomeModules() {
               Servers
             </Link>
             <Link
-              href="/features#tunnels"
+              href={routeTo(Routes.Features, FeatureSection.Tunnels)}
               title="Remote services on a local port"
               className="inline-flex h-[34px] items-center gap-2 rounded-full border-[0.5px] border-white/12 bg-white/6 py-0 pr-3 pl-1.5 text-[14px] font-medium text-foreground"
             >
@@ -249,7 +250,7 @@ export function HomeModules() {
               SSH Tunnels
             </Link>
             <Link
-              href="/features#backups"
+              href={routeTo(Routes.Features, FeatureSection.Backups)}
               title="Database dumps, .env archives"
               className="inline-flex h-[34px] items-center gap-2 rounded-full border-[0.5px] border-white/12 bg-white/6 py-0 pr-3 pl-1.5 text-[14px] font-medium text-foreground"
             >
@@ -273,7 +274,7 @@ export function HomeModules() {
               Backups
             </Link>
             <Link
-              href="/features#cloud"
+              href={routeTo(Routes.Features, FeatureSection.Cloud)}
               title="EC2, prod protection, costs"
               className="inline-flex h-[34px] items-center gap-2 rounded-full border-[0.5px] border-white/12 bg-white/6 py-0 pr-3 pl-1.5 text-[14px] font-medium text-foreground"
             >
@@ -295,7 +296,7 @@ export function HomeModules() {
               Cloud AWS
             </Link>
             <Link
-              href="/features#domains"
+              href={routeTo(Routes.Features, FeatureSection.Domains)}
               title="DNS, SSL expiry, monitors"
               className="inline-flex h-[34px] items-center gap-2 rounded-full border-[0.5px] border-white/12 bg-white/6 py-0 pr-3 pl-1.5 text-[14px] font-medium text-foreground"
             >
@@ -328,7 +329,7 @@ export function HomeModules() {
           </div>
           <div className="flex flex-wrap gap-2">
             <Link
-              href="/features#doctor"
+              href={routeTo(Routes.Features, FeatureSection.Doctor)}
               title="Honest, read-only health checks"
               className="inline-flex h-[34px] items-center gap-2 rounded-full border-[0.5px] border-white/12 bg-white/6 py-0 pr-3 pl-1.5 text-[14px] font-medium text-foreground"
             >
@@ -352,7 +353,7 @@ export function HomeModules() {
               Doctor
             </Link>
             <Link
-              href="/features#storage"
+              href={routeTo(Routes.Features, FeatureSection.Storage)}
               title="Storage, memory, energy"
               className="inline-flex h-[34px] items-center gap-2 rounded-full border-[0.5px] border-white/12 bg-white/6 py-0 pr-3 pl-1.5 text-[14px] font-medium text-foreground"
             >
@@ -376,7 +377,7 @@ export function HomeModules() {
               Mac Clean
             </Link>
             <Link
-              href="/features#network"
+              href={routeTo(Routes.Features, FeatureSection.Network)}
               title="Bandwidth, hosts, chaos proxy"
               className="inline-flex h-[34px] items-center gap-2 rounded-full border-[0.5px] border-white/12 bg-white/6 py-0 pr-3 pl-1.5 text-[14px] font-medium text-foreground"
             >
@@ -401,7 +402,7 @@ export function HomeModules() {
               Network & Chaos
             </Link>
             <Link
-              href="/features#devices"
+              href={routeTo(Routes.Features, FeatureSection.Devices)}
               title="iOS and Android devices"
               className="inline-flex h-[34px] items-center gap-2 rounded-full border-[0.5px] border-white/12 bg-white/6 py-0 pr-3 pl-1.5 text-[14px] font-medium text-foreground"
             >
@@ -432,7 +433,7 @@ export function HomeModules() {
           </div>
           <div className="flex flex-wrap gap-2">
             <Link
-              href="/features#claude"
+              href={routeTo(Routes.Features, FeatureSection.Claude)}
               title="Archive Claude Code history"
               className="inline-flex h-[34px] items-center gap-2 rounded-full border-[0.5px] border-white/12 bg-white/6 py-0 pr-3 pl-1.5 text-[14px] font-medium text-foreground"
             >
@@ -454,7 +455,7 @@ export function HomeModules() {
               Claude Chats
             </Link>
             <Link
-              href="/features#terminal"
+              href={routeTo(Routes.Features, FeatureSection.Terminal)}
               title="Built in, up to 8 tabs"
               className="inline-flex h-[34px] items-center gap-2 rounded-full border-[0.5px] border-white/12 bg-white/6 py-0 pr-3 pl-1.5 text-[14px] font-medium text-foreground"
             >
@@ -478,7 +479,7 @@ export function HomeModules() {
               Terminal
             </Link>
             <Link
-              href="/features#toolbox"
+              href={routeTo(Routes.Features, FeatureSection.Toolbox)}
               title="JSON, regex, cron, JWT"
               className="inline-flex h-[34px] items-center gap-2 rounded-full border-[0.5px] border-white/12 bg-white/6 py-0 pr-3 pl-1.5 text-[14px] font-medium text-foreground"
             >
@@ -500,7 +501,7 @@ export function HomeModules() {
               Dev Toolbox
             </Link>
             <Link
-              href="/features#secrets"
+              href={routeTo(Routes.Features, FeatureSection.Secrets)}
               title="Leaked keys, unignored .env"
               className="inline-flex h-[34px] items-center gap-2 rounded-full border-[0.5px] border-white/12 bg-white/6 py-0 pr-3 pl-1.5 text-[14px] font-medium text-foreground"
             >
@@ -523,7 +524,7 @@ export function HomeModules() {
               Secrets Scanner
             </Link>
             <Link
-              href="/features#ai"
+              href={routeTo(Routes.Features, FeatureSection.Ai)}
               title="Local Ollama, secrets masked"
               className="inline-flex h-[34px] items-center gap-2 rounded-full border-[0.5px] border-white/12 bg-white/6 py-0 pr-3 pl-1.5 text-[14px] font-medium text-foreground"
             >

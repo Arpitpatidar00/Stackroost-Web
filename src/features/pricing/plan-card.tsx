@@ -7,6 +7,7 @@ import { money } from '@/lib/format';
 import { modulesAddedBy, unlocksEverything } from '@/lib/modules';
 import type { Plan, Price } from '@/lib/types';
 import { cn } from '@/lib/utils';
+import { Routes, routeTo } from '@/lib/routes';
 
 interface PlanCardProps {
   plan: Plan;
@@ -82,7 +83,10 @@ export function PlanCard({
           >
             {added.map((m) => (
               <li key={m.anchor}>
-                <ModuleChip href={`/features#${m.anchor}`} icon={<ModuleIcon svg={m.icon} />}>
+                <ModuleChip
+                  href={routeTo(Routes.Features, m.anchor)}
+                  icon={<ModuleIcon svg={m.icon} />}
+                >
                   {m.label}
                 </ModuleChip>
               </li>

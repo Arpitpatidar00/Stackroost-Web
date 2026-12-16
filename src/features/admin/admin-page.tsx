@@ -22,6 +22,7 @@ import { OverviewSection } from './overview-section';
 import { PlansSection } from './plans-section';
 import { SubscriptionsSection } from './subscriptions-section';
 import { toProblem, type Problem } from './ui';
+import { Routes } from '@/lib/routes';
 
 const SECTIONS = [
   { id: 'overview', label: 'Overview' },
@@ -56,7 +57,7 @@ export function AdminPage({ session: provided }: { session?: Session }) {
       <AdminCentered>
         <strong className="text-[20px] text-foreground">Admins only</strong>
         <span>
-          {session.me.email} isn’t an admin. <a href="/account">Go to your account</a>.
+          {session.me.email} isn’t an admin. <a href={Routes.Account}>Go to your account</a>.
         </span>
       </AdminCentered>
     );
@@ -82,7 +83,7 @@ function AdminGate({ meId, email }: { meId: string; email: string }) {
         <span>{probe.message}</span>
         {probe.code === 'REAUTH_REQUIRED' && (
           <Button asChild>
-            <a href={signInPath('/admin')}>Sign in again</a>
+            <a href={signInPath(Routes.Admin)}>Sign in again</a>
           </Button>
         )}
       </AdminCentered>
@@ -161,7 +162,7 @@ function SignInRedirect() {
   useEffect(() => {
     if (done.current) return;
     done.current = true;
-    router.replace(signInPath('/admin' + window.location.hash));
+    router.replace(signInPath(Routes.Admin + window.location.hash));
   }, [router]);
   return <AdminCentered>Taking you to sign in…</AdminCentered>;
 }

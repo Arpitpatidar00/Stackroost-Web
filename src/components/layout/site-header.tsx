@@ -6,6 +6,7 @@ import { cn } from '@/lib/utils';
 import type { Session } from '@/lib/session';
 import { BrandMark } from './brand-mark';
 import { MenuBarsGlyph, RotaryNav, TriangleGlyph, UserAvatar, type NavItem } from './rotary-nav';
+import { HomeSection, Routes, routeTo } from '@/lib/routes';
 
 /** Frosted round control of the header (account pill, sign-in pill, menu trigger). */
 const chrome =
@@ -33,15 +34,15 @@ export function SiteHeader({
 
   const items = useMemo<NavItem[]>(
     () => [
-      { code: '01', href: '/', label: 'Home', match: '/' },
-      { code: '02', href: '/features', label: 'Features', match: '/features' },
-      { code: '03', href: '/#servers', label: 'Servers' },
-      { code: '04', href: '/#databases', label: 'Databases' },
-      { code: '05', href: '/pricing', label: 'Pricing', match: '/pricing' },
-      { code: '06', href: '/#resources', label: 'Docs' },
+      { code: '01', href: Routes.Home, label: 'Home', match: Routes.Home },
+      { code: '02', href: Routes.Features, label: 'Features', match: Routes.Features },
+      { code: '03', href: routeTo(Routes.Home, HomeSection.Servers), label: 'Servers' },
+      { code: '04', href: routeTo(Routes.Home, HomeSection.Databases), label: 'Databases' },
+      { code: '05', href: Routes.Pricing, label: 'Pricing', match: Routes.Pricing },
+      { code: '06', href: Routes.Docs, label: 'Docs', match: Routes.Docs },
       signedIn
-        ? { code: '07', href: '/account', label: 'Account', match: '/account' }
-        : { code: '07', href: '/login', label: 'Sign in', match: '/login' },
+        ? { code: '07', href: Routes.Account, label: 'Account', match: Routes.Account }
+        : { code: '07', href: Routes.Login, label: 'Sign in', match: Routes.Login },
     ],
     [signedIn]
   );
@@ -65,13 +66,13 @@ export function SiteHeader({
         className={cn(
           'pointer-events-none z-60',
           backToSite
-            ? 'relative px-[clamp(20px,4vw,56px)] py-[26px]'
+            ? 'relative px-[clamp(20px,4vw,56px)] py-[26px] lg:py-[clamp(10px,2.4vh,26px)]'
             : 'sticky top-0 px-[clamp(14px,2vw,28px)] py-4'
         )}
       >
         <nav aria-label="Main" className="flex w-full items-center justify-between gap-3">
           <Link
-            href="/"
+            href={Routes.Home}
             onClick={close}
             className={cn(
               'pointer-events-auto inline-flex h-[46px] items-center gap-2.5 px-1 text-foreground transition-opacity duration-200 ease-[ease] hover:text-foreground hover:opacity-85',
@@ -89,10 +90,12 @@ export function SiteHeader({
             </span>
           </Link>
 
-          <div className={cn('flex items-center gap-2.5', backToSite && 'gap-[22px] lte-560:gap-3')}>
+          <div
+            className={cn('flex items-center gap-2.5', backToSite && 'gap-[22px] lte-560:gap-3')}
+          >
             {backToSite ? (
               <Link
-                href="/"
+                href={Routes.Home}
                 onClick={close}
                 className="pointer-events-auto border-b border-foreground/45 pb-0.5 text-[15px] whitespace-nowrap text-foreground hover:border-ember-light hover:text-ember-light"
               >
@@ -100,7 +103,7 @@ export function SiteHeader({
               </Link>
             ) : signedIn ? (
               <Link
-                href="/account"
+                href={Routes.Account}
                 aria-label={`Account (${signedIn.name?.trim() || signedIn.email})`}
                 onClick={close}
                 className={cn(
@@ -118,7 +121,7 @@ export function SiteHeader({
               </Link>
             ) : (
               <Link
-                href="/login"
+                href={Routes.Login}
                 onClick={close}
                 className={cn(
                   chrome,

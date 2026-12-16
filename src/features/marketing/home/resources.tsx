@@ -1,10 +1,11 @@
 import Link from 'next/link';
 import { config } from '@/lib/config';
 import { supportLine } from './copy';
+import { DocsSection, HomeSection, Routes, routeTo } from '@/lib/routes';
 
 export function HomeResources() {
   return (
-    <section id="resources" className="mx-auto my-0 max-w-[1200px] px-6 pt-0 pb-24">
+    <section id={HomeSection.Resources} className="mx-auto my-0 max-w-[1200px] scroll-mt-[96px] px-6 pt-0 pb-24">
       <div className="mb-9 flex flex-wrap items-end gap-5">
         <div className="flex flex-[1_1_420px] flex-col gap-3.5">
           <p className="m-0 text-[17px] font-medium text-ember-light">Resources</p>
@@ -12,9 +13,9 @@ export function HomeResources() {
             Up and running in minutes.
           </h2>
         </div>
-        <a href="#resources" className="text-[17px]">
+        <Link href={Routes.Docs} className="text-[17px]">
           Read the docs ›
-        </a>
+        </Link>
       </div>
       <div className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-4">
         <div className="col-[1_/_-1] flex flex-col gap-5.5 rounded-[28px] bg-foreground px-8 py-7 text-[#0C0C0E]">
@@ -70,7 +71,7 @@ export function HomeResources() {
           </div>
         </div>
         <Link
-          href="/features#servers"
+          href={routeTo(Routes.Docs, DocsSection.Servers)}
           className="flex min-h-[150px] flex-col gap-2.5 rounded-[28px] p-6.5 text-foreground glass"
         >
           <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white/6 text-ember-light">
@@ -97,7 +98,7 @@ export function HomeResources() {
           <span className="mt-auto text-[14px] text-ember-light">Read the guide ›</span>
         </Link>
         <Link
-          href="/features#databases"
+          href={routeTo(Routes.Docs, DocsSection.Databases)}
           className="flex min-h-[150px] flex-col gap-2.5 rounded-[28px] p-6.5 text-foreground glass"
         >
           <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white/6 text-ember-light">
@@ -123,7 +124,7 @@ export function HomeResources() {
           <span className="mt-auto text-[14px] text-ember-light">Read the guide ›</span>
         </Link>
         <Link
-          href="/features#shortcuts"
+          href={routeTo(Routes.Docs, DocsSection.Shortcuts)}
           className="flex min-h-[150px] flex-col gap-2.5 rounded-[28px] p-6.5 text-foreground glass"
         >
           <span className="flex gap-1.5">
@@ -143,35 +144,37 @@ export function HomeResources() {
           </span>
           <span className="mt-auto text-[14px] text-ember-light">See all ›</span>
         </Link>
-        <a
-          href="#resources"
-          className="flex min-h-[150px] flex-col gap-2.5 rounded-[28px] p-6.5 text-foreground glass"
-        >
-          <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white/6 text-ember-light">
-            <svg
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.75"
-              strokeLinecap="round"
-              aria-hidden="true"
-            >
-              <circle cx="12" cy="12" r="10" />
-              <circle cx="12" cy="12" r="4" />
-              <path d="m4.93 4.93 4.24 4.24" />
-              <path d="m14.83 14.83 4.24 4.24" />
-              <path d="m14.83 9.17 4.24-4.24" />
-              <path d="m4.93 19.07 4.24-4.24" />
-            </svg>
-          </span>
-          <span className="mt-1.5 text-[20px] font-semibold">Get support</span>
-          <span className="text-[14px] leading-[1.5] text-muted-foreground">
-            Ask a question or report a bug. {supportLine}
-          </span>
-          <span className="mt-auto text-[14px] text-ember-light">Contact support ›</span>
-        </a>
+        {config.supportEmail && (
+          <a
+            href={`mailto:${config.supportEmail}`}
+            className="flex min-h-[150px] flex-col gap-2.5 rounded-[28px] p-6.5 text-foreground glass"
+          >
+            <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white/6 text-ember-light">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.75"
+                strokeLinecap="round"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="10" />
+                <circle cx="12" cy="12" r="4" />
+                <path d="m4.93 4.93 4.24 4.24" />
+                <path d="m14.83 14.83 4.24 4.24" />
+                <path d="m14.83 9.17 4.24-4.24" />
+                <path d="m4.93 19.07 4.24-4.24" />
+              </svg>
+            </span>
+            <span className="mt-1.5 text-[20px] font-semibold">Get support</span>
+            <span className="text-[14px] leading-[1.5] text-muted-foreground">
+              Ask a question or report a bug. {supportLine}
+            </span>
+            <span className="mt-auto text-[14px] text-ember-light">Contact support ›</span>
+          </a>
+        )}
       </div>
     </section>
   );

@@ -1,5 +1,6 @@
 import { config } from '@/lib/config';
 import { macsLine } from './copy';
+import { HomeSection, sectionHref } from '@/lib/routes';
 
 export function HomeHero() {
   return (
@@ -14,7 +15,10 @@ export function HomeHero() {
         Local services, ports, containers, databases and your SSH servers, plus machine health and
         cleanup, in one menu-bar app. Nothing changes until you click.
       </p>
-      <div id="download" className="mt-2 flex flex-wrap items-center justify-center gap-4">
+      <div
+        id={HomeSection.Download}
+        className="mt-2 flex scroll-mt-[96px] flex-wrap items-center justify-center gap-4"
+      >
         <a
           href={config.downloadUrl}
           className="inline-flex h-13 items-center gap-2.5 rounded-full bg-foreground px-7 py-0 text-[17px] font-medium text-ink"
@@ -36,7 +40,7 @@ export function HomeHero() {
           </svg>{' '}
           Download for macOS
         </a>
-        <a href="#features" className="text-[17px]">
+        <a href={sectionHref(HomeSection.Features)} className="text-[17px]">
           See how it works ›
         </a>
       </div>

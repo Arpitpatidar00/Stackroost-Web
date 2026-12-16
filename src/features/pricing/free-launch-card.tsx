@@ -6,6 +6,7 @@ import { Separator } from '@/components/ui/separator';
 import { signInPath } from '@/lib/api';
 import { modulesAddedBy } from '@/lib/modules';
 import type { Plan } from '@/lib/types';
+import { Routes, routeTo } from '@/lib/routes';
 
 /** The free launch: the plan every account has at no charge. Signing in is all it takes. */
 export function FreeLaunchCard({ plan, signedIn }: { plan: Plan; signedIn: boolean }) {
@@ -23,7 +24,7 @@ export function FreeLaunchCard({ plan, signedIn }: { plan: Plan; signedIn: boole
         <span className="text-[15px] text-muted-foreground">during launch, no card needed</span>
       </div>
       <Button asChild size="pill">
-        <Link href={signedIn ? '/account' : signInPath('/account')}>
+        <Link href={signedIn ? Routes.Account : signInPath(Routes.Account)}>
           {signedIn ? 'Go to your account' : `Get ${plan.name} free`}
         </Link>
       </Button>
@@ -32,7 +33,10 @@ export function FreeLaunchCard({ plan, signedIn }: { plan: Plan; signedIn: boole
       <ul aria-label={`${plan.name} modules`} className="m-0 flex list-none flex-wrap gap-2 p-0">
         {modulesAddedBy(plan, undefined).map((m) => (
           <li key={m.anchor}>
-            <ModuleChip href={`/features#${m.anchor}`} icon={<ModuleIcon svg={m.icon} />}>
+            <ModuleChip
+              href={routeTo(Routes.Features, m.anchor)}
+              icon={<ModuleIcon svg={m.icon} />}
+            >
               {m.label}
             </ModuleChip>
           </li>

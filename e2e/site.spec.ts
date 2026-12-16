@@ -1,4 +1,12 @@
 import { expect, test, type Page } from '@playwright/test';
+import {
+  AccountSection,
+  DocsSection,
+  FeatureSection,
+  HomeSection,
+  PageSection,
+  Routes,
+} from '../src/lib/routes';
 import { API, CATALOGUE, NO_PLAN, SUBSCRIBED, fail, mockApi } from './mockApi';
 
 const pageAlert = (page: Page) => page.locator('[role="alert"]:not(#__next-route-announcer__)');
@@ -22,6 +30,164 @@ test.describe('static pages and routing', () => {
     await expect(page.locator('h1').first()).toBeVisible();
     await page.goto('/features');
     await expect(page).toHaveTitle('Features — Stackroost');
+  });
+
+  test('every item on the menu dial goes where it says, with a real mouse click @chrome', async ({
+    page,
+  }) => {
+    await mockApi(page);
+    // Items away from the centre of the dial: pressing one used to turn the dial and pull it out
+    // from under the pointer, so the click never landed.
+    for (const [name, url, sectionId] of [
+      ['Features', '/features', null],
+      ['Servers', '/', HomeSection.Servers],
+      ['Databases', '/', HomeSection.Databases],
+      ['Pricing', '/pricing', null],
+    ] as const) {
+      await page.goto('/');
+      await page.getByRole('button', { name: 'Open navigation menu' }).click();
+      const dial = page.getByRole('dialog', { name: 'Site navigation' });
+      const box = await dial.getByRole('link', { name, exact: true }).boundingBox();
+      if (!box) throw new Error(`${name} is not on the dial`);
+      await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+      await page.mouse.down();
+      await page.waitForTimeout(300); // an unhurried click: longer than the dial takes to turn
+      await page.mouse.up();
+      await expect(page).toHaveURL(url);
+      await expect(dial).toBeHidden();
+      if (sectionId) await expect(page.locator(`#${sectionId} h2`).first()).toBeInViewport();
+    }
+  });
+
+  test('a link to the page you are on takes you back to its top', async ({ page }) => {
+    await mockApi(page);
+    await page.goto('/pricing');
+    const footerLink = page.locator('footer').getByRole('link', { name: 'Pricing', exact: true });
+    await footerLink.click();
+    await expect.poll(() => page.evaluate(() => Math.round(window.scrollY))).toBeLessThan(5);
+  });
+
+  test('every page and section in the routes list exists', async ({ page }) => {
+    await mockApi(page, { signedIn: true });
+    const sectionsOf: [Routes, string[]][] = [
+      [Routes.Home, Object.values(HomeSection)],
+      [Routes.Features, Object.values(FeatureSection)],
+      [Routes.Docs, Object.values(DocsSection)],
+      [Routes.Account, []],
+      [Routes.Pricing, []],
+      [Routes.Privacy, []],
+      [Routes.Terms, []],
+    ];
+    for (const [route, sections] of sectionsOf) {
+      await page.goto(route);
+      await expect(page.locator(`#${PageSection.Main}`)).toBeAttached();
+      for (const id of sections) {
+        await expect(page.locator(`[id="${id}"]`), `${route}#${id}`).toBeAttached();
+      }
+    }
+  });
+
+  test('a link to a section shows it below the header, not under it', async ({ page }) => {
+    test.slow(); // every section of three pages
+    await mockApi(page);
+    const sectionsOf: [Routes, string[]][] = [
+      [Routes.Home, Object.values(HomeSection)],
+      [Routes.Features, Object.values(FeatureSection)],
+      [Routes.Docs, Object.values(DocsSection)],
+    ];
+    for (const [route, sections] of sectionsOf) {
+      for (const id of sections) {
+        await page.goto(`${route}#${id}`);
+        await expect
+          .poll(
+            () =>
+              page.evaluate((id) => {
+                const top = document.getElementById(id)?.getBoundingClientRect().top ?? -1;
+                const header =
+                  document.querySelector('header')?.getBoundingClientRect().bottom ?? 0;
+                const atBottom = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
+                // Just below the header; near the end of the page it may sit lower, in view.
+                return top >= header - 1 && (top <= header + 60 || (atBottom && top < innerHeight));
+              }, id),
+            { message: `${route}#${id}` }
+          )
+          .toBe(true);
+      }
+    }
+  });
+
+  test('Servers and Databases on the menu open those sections of the home page', async ({
+    page,
+  }) => {
+    await mockApi(page);
+    for (const from of [Routes.Home, Routes.Pricing]) {
+      for (const [name, id] of [
+        ['Servers', HomeSection.Servers],
+        ['Databases', HomeSection.Databases],
+      ] as const) {
+        await page.goto(from);
+        await page.getByRole('button', { name: 'Open navigation menu' }).click();
+        await page
+          .getByRole('dialog', { name: 'Site navigation' })
+          .getByRole('link', { name, exact: true })
+          .click();
+        await expect(page).toHaveURL('/');
+        await expect(page.locator(`#${id} h2`).first()).toBeInViewport();
+        const [top, header] = await page.evaluate(
+          (id) => [
+            document.getElementById(id)?.getBoundingClientRect().top ?? -1,
+            document.querySelector('header')?.getBoundingClientRect().bottom ?? 0,
+          ],
+          id
+        );
+        expect(top, `${from} → ${name}`).toBeGreaterThanOrEqual(header - 1);
+      }
+    }
+  });
+
+  test('Servers and Features section links scroll into view while keeping URLs clean', async ({
+    page,
+  }) => {
+    await mockApi(page);
+    await page.goto('/');
+    await page.getByRole('link', { name: /Learn more about Servers/ }).click();
+    await expect(page).toHaveURL('/features');
+    await expect(page.locator(`#${FeatureSection.Servers} h3`)).toBeInViewport();
+
+    await page.goto('/features');
+    await page.getByRole('link', { name: /Servers and cloud/ }).click();
+    await expect(page).toHaveURL('/features');
+    await expect(page.locator(`#${FeatureSection.CloudGroup} h2`)).toBeInViewport();
+  });
+
+  test('Docs in the footer and the home page opens the docs, at the right guide', async ({
+    page,
+  }) => {
+    await mockApi(page);
+    await page.goto('/');
+    await page.locator('footer').getByRole('link', { name: 'Docs', exact: true }).click();
+    await expect(page).toHaveURL('/docs');
+    await expect(page.getByRole('heading', { name: 'Up and running in minutes.' })).toBeVisible();
+
+    await page.goto('/');
+    await page.getByRole('link', { name: /Add a database/ }).click();
+    await expect(page).toHaveURL('/docs');
+    await expect(page.getByRole('heading', { name: 'Add a database' })).toBeInViewport();
+  });
+
+  test('support links write to the support address', async ({ page }) => {
+    await mockApi(page);
+    const mailto = 'mailto:stackroost.app@gmail.com';
+    await page.goto('/');
+    await expect(page.getByRole('link', { name: 'Email Stackroost support' })).toHaveAttribute(
+      'href',
+      mailto
+    );
+    await expect(page.getByRole('link', { name: /Get support/ })).toHaveAttribute('href', mailto);
+    await page.goto('/docs#support');
+    await expect(
+      page.locator('#support').getByRole('link', { name: 'stackroost.app@gmail.com' })
+    ).toHaveAttribute('href', mailto);
   });
 
   test('unknown paths show a 404 page', async ({ page }) => {
@@ -361,6 +527,44 @@ test.describe('account', () => {
     expect(new URL(page.url()).searchParams.get('returnTo')).toBe('/account#billing');
   });
 
+  test('each sidebar item switches its section in place without scrolling or refetching', async ({
+    page,
+  }) => {
+    const calls = await mockApi(page, { signedIn: true });
+    const sidebar = page.getByRole('navigation', { name: 'Account' });
+    const shows = async (id: string, label: string) => {
+      await expect(page.locator(`[data-account-section="${id}"]`)).toBeVisible();
+      for (const other of Object.values(AccountSection)) {
+        if (other !== id)
+          await expect(page.locator(`[data-account-section="${other}"]`)).toHaveCount(0);
+      }
+      await expect(sidebar.locator('[aria-current="true"]')).toContainText(label);
+      expect(await page.evaluate(() => Math.round(window.scrollY))).toBe(0);
+    };
+    const sections = [
+      [AccountSection.Macs, 'Macs'],
+      [AccountSection.Billing, 'Billing'],
+      [AccountSection.Licence, 'Licence key'],
+    ] as const;
+    // Straight from a link, before the account has loaded.
+    for (const [id, label] of sections) {
+      await page.goto(`/account#${id}`);
+      await shows(id, label);
+    }
+    // From the sidebar: zero scroll and zero refetch across switches.
+    await page.goto('/account');
+    await shows(AccountSection.Overview, 'Subscription');
+    const baselineAccountCalls = calls.filter((c) => c === 'GET /v1/account').length;
+    const baselineInvoiceCalls = calls.filter((c) => c === 'GET /v1/billing/invoices').length;
+    for (const [id, label] of [...sections, [AccountSection.Overview, 'Subscription'] as const]) {
+      await sidebar.getByRole('button', { name: new RegExp(`^${label}`) }).click();
+      await expect(page).toHaveURL('/account');
+      await shows(id, label);
+    }
+    expect(calls.filter((c) => c === 'GET /v1/account').length).toBe(baselineAccountCalls);
+    expect(calls.filter((c) => c === 'GET /v1/billing/invoices').length).toBe(baselineInvoiceCalls);
+  });
+
   test('shows the plan, licence and Macs', async ({ page }) => {
     await mockApi(page, { signedIn: true });
     await page.goto('/account');
@@ -369,6 +573,7 @@ test.describe('account', () => {
     await expect(page.getByText(/\$9 per month · renews on/)).toBeVisible();
     await expect(page.getByText('SRST-••••-••••-7Q2K')).toBeVisible();
     await expect(page.getByText('2 of 3 seats in use')).toBeVisible();
+    await page.getByRole('navigation', { name: 'Account' }).getByRole('button', { name: /^Macs/ }).click();
     await expect(page.getByText(/last seen 4 days ago/)).toBeVisible();
   });
 
@@ -393,7 +598,8 @@ test.describe('account', () => {
         }) /* a real PDF would download in WebKit */
     );
     await page.goto('/account');
-    const billing = page.locator('#billing');
+    await page.getByRole('navigation', { name: 'Account' }).getByRole('button', { name: /^Billing/ }).click();
+    const billing = page.locator('[data-account-section="billing"]');
     await expect(billing.getByText('ending 4242')).toBeVisible();
     await expect(billing.getByRole('row')).toHaveCount(3);
     await expect(billing.getByRole('row').nth(1)).toContainText('Stackroost Pro · monthly');
@@ -439,10 +645,13 @@ test.describe('account', () => {
       },
     });
     await page.goto('/account');
+    await page.getByRole('navigation', { name: 'Account' }).getByRole('button', { name: /^Macs/ }).click();
     await page.getByRole('button', { name: 'Deactivate' }).nth(1).click();
     expect(calls).not.toContain('DELETE /v1/account/devices/dev_2');
     await page.getByRole('dialog').getByRole('button', { name: 'Deactivate' }).click();
-    await expect(page.getByText('1 of 3 seats in use')).toBeVisible();
+    await expect(
+      page.locator('[data-account-section="macs"]').getByText('1 of 3 seats in use')
+    ).toBeVisible();
   });
 
   test('replacing the key shows the new key once', async ({ page }) => {
@@ -454,6 +663,10 @@ test.describe('account', () => {
       },
     });
     await page.goto('/account');
+    await page
+      .getByRole('navigation', { name: 'Account' })
+      .getByRole('button', { name: /^Licence key/ })
+      .click();
     await page.getByRole('button', { name: 'Replace' }).click();
     await page.getByRole('dialog').getByRole('button', { name: 'Replace key' }).click();
     await expect(page.getByText('SRST-ABCD-EFGH-JKLM')).toBeVisible();

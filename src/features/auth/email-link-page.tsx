@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { api, safeReturnTo } from '@/lib/api';
 import { AuthEyebrow, AuthShell } from './auth-shell';
 import { bigPill, errorMessage } from './sign-in-page';
+import { Routes } from '@/lib/routes';
 
 /** One completion per token: React's development double-run must not spend the link twice. */
 const completions = new Map<string, Promise<{ returnTo: string }>>();
@@ -63,7 +64,7 @@ export function EmailLinkPage() {
             {error}
           </p>
           <Button asChild size="none" className={bigPill}>
-            <Link href="/login">
+            <Link href={Routes.Login}>
               Get a new sign-in link <span aria-hidden="true">→</span>
             </Link>
           </Button>

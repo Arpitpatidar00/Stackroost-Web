@@ -1,6 +1,11 @@
+import { FeatureSection } from '@/lib/routes';
+
 export function FeaturesTools() {
   return (
-    <section id="toolsgrp" className="mx-auto max-w-[1200px] scroll-mt-20 px-6 pb-[88px]">
+    <section
+      id={FeatureSection.ToolsGroup}
+      className="mx-auto max-w-[1200px] scroll-mt-20 px-6 pb-[88px]"
+    >
       <div className="mb-7 flex flex-wrap items-start gap-x-7 gap-y-4 border-t border-white/8 pt-7">
         <span className="w-10 pt-3 font-mono text-[14px] text-ember-light">04</span>
         <div className="flex flex-[1_1_420px] flex-col gap-2.5">
@@ -14,7 +19,7 @@ export function FeaturesTools() {
       </div>
       <div className="grid grid-cols-6 gap-4">
         <article
-          id="terminal"
+          id={FeatureSection.Terminal}
           className="col-span-4 flex min-w-0 scroll-mt-[90px] flex-col gap-2.5 rounded-card p-[22px] glass lte-900:col-span-6!"
         >
           <div className="flex items-center gap-2.5">
@@ -77,7 +82,7 @@ export function FeaturesTools() {
           </div>
         </article>
         <article
-          id="claude"
+          id={FeatureSection.Claude}
           className="col-span-2 flex min-w-0 scroll-mt-[90px] flex-col gap-2.5 rounded-card p-[22px] glass lte-900:col-span-6!"
         >
           <div className="flex items-center gap-2.5">
@@ -139,7 +144,7 @@ export function FeaturesTools() {
           </div>
         </article>
         <article
-          id="toolbox"
+          id={FeatureSection.Toolbox}
           className="col-span-2 flex min-w-0 scroll-mt-[90px] flex-col gap-2.5 rounded-card p-[22px] glass lte-900:col-span-6!"
         >
           <div className="flex items-center gap-2.5">
@@ -205,7 +210,7 @@ export function FeaturesTools() {
           </div>
         </article>
         <article
-          id="secrets"
+          id={FeatureSection.Secrets}
           className="col-span-2 flex min-w-0 scroll-mt-[90px] flex-col gap-2.5 rounded-card p-[22px] glass lte-900:col-span-6!"
         >
           <div className="flex items-center gap-2.5">
@@ -265,7 +270,7 @@ export function FeaturesTools() {
           </div>
         </article>
         <article
-          id="ai"
+          id={FeatureSection.Ai}
           className="col-span-2 flex min-w-0 scroll-mt-[90px] flex-col gap-2.5 rounded-card p-[22px] glass lte-900:col-span-6!"
         >
           <div className="flex items-center gap-2.5">

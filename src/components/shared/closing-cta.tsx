@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { config } from '@/lib/config';
 import { ICONS, Icon } from './icon';
+import { Routes } from '@/lib/routes';
 
 export const versionLine = (suffix: string) =>
   config.appVersion ? `v${config.appVersion} · ${suffix}` : suffix;
@@ -30,7 +31,7 @@ export function ClosingCta() {
             </a>
           </Button>
           <Button asChild variant="frost" size="xl">
-            <Link href="/pricing">See plans</Link>
+            <Link href={Routes.Pricing}>See plans</Link>
           </Button>
         </div>
         <span className="font-mono text-[12px] text-ink-soft">

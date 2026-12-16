@@ -12,6 +12,7 @@ import {
 import { MODULES, MODULE_GROUPS, includesModule } from '@/lib/modules';
 import type { Plan } from '@/lib/types';
 import { cn } from '@/lib/utils';
+import { Routes, routeTo } from '@/lib/routes';
 
 const groupHead = 'pt-[22px] pb-2 text-[13px] font-medium text-ember-light border-b-0';
 
@@ -26,7 +27,7 @@ export function CompareTable({ plans, maxDevices }: { plans: Plan[]; maxDevices:
             <Eyebrow>Compare plans</Eyebrow>
             <SectionHeading>What's in each plan.</SectionHeading>
           </div>
-          <Link href="/features" className="text-[17px]">
+          <Link href={Routes.Features} className="text-[17px]">
             See every feature ›
           </Link>
         </div>
@@ -59,7 +60,7 @@ export function CompareTable({ plans, maxDevices }: { plans: Plan[]; maxDevices:
                   <TableRow key={m.anchor}>
                     <TableHead scope="row" className="font-normal">
                       <Link
-                        href={`/features#${m.anchor}`}
+                        href={routeTo(Routes.Features, m.anchor)}
                         className="text-foreground hover:text-foreground"
                       >
                         {m.label}
