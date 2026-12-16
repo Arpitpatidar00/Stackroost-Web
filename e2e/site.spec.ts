@@ -12,6 +12,21 @@ import { API, CATALOGUE, ME, NO_PLAN, SUBSCRIBED, fail, mockApi } from './mockAp
 const pageAlert = (page: Page) => page.locator('[role="alert"]:not(#__next-route-announcer__)');
 const pageStatus = (page: Page) => page.locator('[role="status"]:not([data-indicator-status])');
 
+/**
+ * Opens the menu dial. A press that lands before the page's JavaScript has started does nothing
+ * (on a cold CI dev server that can take seconds), so press again until the dial is open.
+ */
+async function openMenu(page: Page) {
+  const dial = page.getByRole('dialog', { name: 'Site navigation' });
+  await expect(async () => {
+    if (!(await dial.isVisible())) {
+      await page.getByRole('button', { name: 'Open navigation menu' }).click();
+    }
+    await expect(dial).toBeVisible({ timeout: 1000 });
+  }).toPass({ timeout: 20_000 });
+  return dial;
+}
+
 const json = (data: unknown, status = 200) => ({
   status,
   contentType: 'application/json',
@@ -45,8 +60,7 @@ test.describe('static pages and routing', () => {
       ['Pricing', '/pricing', null],
     ] as const) {
       await page.goto('/');
-      await page.getByRole('button', { name: 'Open navigation menu' }).click();
-      const dial = page.getByRole('dialog', { name: 'Site navigation' });
+      const dial = await openMenu(page);
       const box = await dial.getByRole('link', { name, exact: true }).boundingBox();
       if (!box) throw new Error(`${name} is not on the dial`);
       await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
@@ -131,11 +145,7 @@ test.describe('static pages and routing', () => {
         ['Databases', HomeSection.Databases],
       ] as const) {
         await page.goto(from);
-        await page.getByRole('button', { name: 'Open navigation menu' }).click();
-        await page
-          .getByRole('dialog', { name: 'Site navigation' })
-          .getByRole('link', { name, exact: true })
-          .click();
+        await (await openMenu(page)).getByRole('link', { name, exact: true }).click();
         await expect(page).toHaveURL('/');
         await expect(page.locator(`#${id} h2`).first()).toBeInViewport();
         const [top, header] = await page.evaluate(
