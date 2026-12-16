@@ -22,7 +22,8 @@ jobs:
       - run: npm run build
         env:
           NEXT_PUBLIC_API_URL: https://api-staging.stackroost.dev
-      - run: npx playwright install --with-deps webkit
+      # webkit runs the suite; chromium runs the tests tagged @chrome (playwright.config.ts).
+      - run: npx playwright install --with-deps webkit chromium
       - run: npm run test:e2e
         env:
           CI: 'true'

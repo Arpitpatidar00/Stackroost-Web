@@ -7,7 +7,7 @@ import {
   PageSection,
   Routes,
 } from '../src/lib/routes';
-import { API, CATALOGUE, NO_PLAN, SUBSCRIBED, fail, mockApi } from './mockApi';
+import { API, CATALOGUE, ME, NO_PLAN, SUBSCRIBED, fail, mockApi } from './mockApi';
 
 const pageAlert = (page: Page) => page.locator('[role="alert"]:not(#__next-route-announcer__)');
 const pageStatus = (page: Page) => page.locator('[role="status"]:not([data-indicator-status])');
@@ -84,6 +84,11 @@ test.describe('static pages and routing', () => {
       for (const id of sections) {
         await expect(page.locator(`[id="${id}"]`), `${route}#${id}`).toBeAttached();
       }
+    }
+    // The account shows one section at a time, picked by the link: wait for each to load.
+    for (const id of Object.values(AccountSection)) {
+      await page.goto(`${Routes.Account}#${id}`);
+      await expect(page.locator(`[data-account-section="${id}"]`), `/account#${id}`).toBeVisible();
     }
   });
 
@@ -520,6 +525,23 @@ test.describe('pricing', () => {
 });
 
 test.describe('account', () => {
+  test('a dropped connection is not mistaken for being signed out', async ({ page }) => {
+    let tries = 0;
+    await mockApi(page, {
+      signedIn: true,
+      handlers: {
+        'GET /v1/auth/me': async (route) => {
+          tries += 1;
+          if (tries === 1) return route.abort('connectionreset');
+          return route.fulfill(json(ME));
+        },
+      },
+    });
+    await page.goto(`${Routes.Account}#${AccountSection.Overview}`);
+    await expect(page.locator(`[data-account-section="${AccountSection.Overview}"]`)).toBeVisible();
+    expect(page.url()).not.toContain(Routes.Login);
+  });
+
   test('signed out: sends you to sign in, coming back to the same section', async ({ page }) => {
     await mockApi(page);
     await page.goto('/account#billing');
