@@ -10,6 +10,7 @@
  * its own URL for the desktop app and Paddle webhooks.
  */
 import { apiRequestUrl, isApiPath, prefixCookiePath } from './api';
+import { handleDownload, isDownloadRequest } from './download';
 
 interface Fetcher {
   fetch(request: Request): Promise<Response>;
@@ -23,6 +24,7 @@ export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
     if (!isApiPath(url.pathname)) return env.ASSETS.fetch(request);
+    if (isDownloadRequest(request)) return handleDownload(request);
 
     const upstream = await env.API.fetch(new Request(apiRequestUrl(url), request));
     const cookies = upstream.headers.getSetCookie();

@@ -4,11 +4,14 @@
  * (worker/index.ts). Pages itself never run code.
  */
 import worker from '../../worker/index';
+import { handleDownload, isDownloadRequest } from '../../worker/download';
 
 type Env = Parameters<typeof worker.fetch>[1];
 
 export const onRequest = ({ request, env }: { request: Request; env: Partial<Env> }) =>
-  env.API
+  isDownloadRequest(request)
+    ? handleDownload(request)
+    : env.API
     ? worker.fetch(request, env as Env)
     : Response.json(
         { success: false, error: { code: 'UPSTREAM_FAILED', message: 'Stackroost is starting up. Please try again soon.' } },
