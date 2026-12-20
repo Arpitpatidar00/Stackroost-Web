@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { config } from '@/lib/config';
 import { supportLine } from './copy';
 import { DocsSection, HomeSection, Routes, routeTo } from '@/lib/routes';
+import { DownloadLink } from '@/components/shared/download-link';
 
 export function HomeResources() {
   return (
@@ -61,12 +62,11 @@ export function HomeResources() {
             </li>
           </ol>
           <div className="mt-auto flex flex-wrap items-center gap-2.5">
-            <a
-              href={config.downloadUrl}
+            <DownloadLink
               className="inline-flex h-11 items-center rounded-full bg-[#0C0C0E] px-5 py-0 text-[15px] font-medium text-white"
             >
               Download for macOS
-            </a>
+            </DownloadLink>
             <span className="font-mono text-[12px] text-[#5A5860]">v0.2.0 · macOS 11+</span>
           </div>
         </div>

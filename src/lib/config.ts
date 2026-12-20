@@ -5,6 +5,7 @@ const DEFAULT_API_URL =
 /** Build-time configuration (NEXT_PUBLIC_* in .env or CI). Unset or empty values fall back or are hidden, never invented. */
 export const config = {
   apiUrl: (process.env.NEXT_PUBLIC_API_URL || DEFAULT_API_URL).replace(/\/$/, ''),
+  /** Fallback download link. Pages resolve the latest release's .dmg at runtime (components/shared/download-link.tsx); a URL ending in .dmg is used as is. */
   downloadUrl:
     process.env.NEXT_PUBLIC_DOWNLOAD_URL ||
     'https://github.com/Arpitpatidar00/Stackroost/releases/latest',

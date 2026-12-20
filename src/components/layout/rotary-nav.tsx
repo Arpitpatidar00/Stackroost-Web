@@ -3,10 +3,10 @@
 import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type WheelEvent } from 'react';
 import { api } from '@/lib/api';
-import { config } from '@/lib/config';
 import { resetSession, type Session } from '@/lib/session';
 import { cn } from '@/lib/utils';
 import { Routes } from '@/lib/routes';
+import { DownloadLink } from '@/components/shared/download-link';
 
 export interface NavItem {
   code: string;
@@ -209,13 +209,12 @@ export function RotaryNav({
         className="pointer-events-none fixed inset-x-[clamp(16px,3vw,36px)] bottom-[clamp(18px,3vw,30px)] flex flex-wrap items-center justify-between gap-x-6 gap-y-3"
       >
         <div className="pointer-events-auto flex flex-wrap items-center gap-2.5">
-          <a
-            href={config.downloadUrl}
+          <DownloadLink
             className="inline-flex h-[42px] items-center gap-2 rounded-full bg-primary px-[18px] text-[14px] font-medium text-primary-foreground hover:bg-white hover:text-primary-foreground paper:hover:bg-[#2a2629]"
           >
             <DownloadGlyph />
             Download for macOS
-          </a>
+          </DownloadLink>
           {signedIn ? (
             <div className="inline-flex h-[42px] items-center gap-2.5 rounded-full border border-white/14 bg-white/5 py-1 pr-1.5 pl-[7px]">
               <UserAvatar me={signedIn} size={28} failed={avatarFailed} />

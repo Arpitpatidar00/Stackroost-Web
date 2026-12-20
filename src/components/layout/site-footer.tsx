@@ -6,6 +6,7 @@ import { versionLine } from '@/components/shared/closing-cta';
 import { config } from '@/lib/config';
 import { cn } from '@/lib/utils';
 import { Routes } from '@/lib/routes';
+import { DownloadLink } from '@/components/shared/download-link';
 
 /** Per-theme strengths of the brush, watermark and mark (colours come from the theme tokens). */
 const OPACITY = {
@@ -120,12 +121,11 @@ export function SiteFooter({
       <nav aria-label="Footer" className="mt-12 flex flex-wrap justify-center gap-x-12 gap-y-4">
         <FooterLink href={Routes.Features}>Features</FooterLink>
         <FooterLink href={Routes.Pricing}>Pricing</FooterLink>
-        <a
-          href={config.downloadUrl}
+        <DownloadLink
           className="text-[15px] text-foreground hover:text-foreground hover:opacity-60"
         >
           Download
-        </a>
+        </DownloadLink>
         <FooterLink href={Routes.Docs}>Docs</FooterLink>
         <FooterLink href={Routes.Account}>Account</FooterLink>
       </nav>

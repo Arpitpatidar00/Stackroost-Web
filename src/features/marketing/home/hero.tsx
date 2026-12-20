@@ -1,6 +1,6 @@
-import { config } from '@/lib/config';
 import { macsLine } from './copy';
 import { HomeSection, sectionHref } from '@/lib/routes';
+import { DownloadLink } from '@/components/shared/download-link';
 
 export function HomeHero() {
   return (
@@ -19,8 +19,7 @@ export function HomeHero() {
         id={HomeSection.Download}
         className="mt-2 flex scroll-mt-[96px] flex-wrap items-center justify-center gap-4"
       >
-        <a
-          href={config.downloadUrl}
+        <DownloadLink
           className="inline-flex h-13 items-center gap-2.5 rounded-full bg-foreground px-7 py-0 text-[17px] font-medium text-ink"
         >
           <svg
@@ -39,7 +38,7 @@ export function HomeHero() {
             <line x1="12" y1="15" x2="12" y2="3" />
           </svg>{' '}
           Download for macOS
-        </a>
+        </DownloadLink>
         <a href={sectionHref(HomeSection.Features)} className="text-[17px]">
           See how it works ›
         </a>

@@ -1,6 +1,6 @@
 import Link from 'next/link';
-import { config } from '@/lib/config';
 import { Routes } from '@/lib/routes';
+import { DownloadLink } from '@/components/shared/download-link';
 
 export function FeaturesClosingCta() {
   return (
@@ -18,8 +18,7 @@ export function FeaturesClosingCta() {
           Download Stackroost, paste your licence key, and pick the modules you need.
         </p>
         <div className="mt-1.5 flex flex-wrap justify-center gap-3">
-          <a
-            href={config.downloadUrl}
+          <DownloadLink
             className="inline-flex h-13 items-center gap-2.5 rounded-full bg-ink px-7 py-0 text-[16px] font-medium text-foreground"
           >
             <svg
@@ -38,7 +37,7 @@ export function FeaturesClosingCta() {
               <line x1="12" y1="15" x2="12" y2="3" />
             </svg>
             Download for macOS
-          </a>
+          </DownloadLink>
           <Link
             href={Routes.Pricing}
             className="inline-flex h-13 items-center rounded-full border-[0.5px] border-ink/15 bg-white/55 px-7 py-0 text-[16px] font-medium text-ink"

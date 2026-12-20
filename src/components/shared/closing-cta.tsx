@@ -3,6 +3,7 @@ import { Button } from '@/components/ui/button';
 import { config } from '@/lib/config';
 import { ICONS, Icon } from './icon';
 import { Routes } from '@/lib/routes';
+import { DownloadLink } from '@/components/shared/download-link';
 
 export const versionLine = (suffix: string) =>
   config.appVersion ? `v${config.appVersion} · ${suffix}` : suffix;
@@ -25,10 +26,10 @@ export function ClosingCta() {
         </p>
         <div className="mt-1.5 flex flex-wrap justify-center gap-3">
           <Button asChild variant="ink" size="xl">
-            <a href={config.downloadUrl}>
+            <DownloadLink>
               <Icon svg={ICONS.download} />
               Download for macOS
-            </a>
+            </DownloadLink>
           </Button>
           <Button asChild variant="frost" size="xl">
             <Link href={Routes.Pricing}>See plans</Link>
