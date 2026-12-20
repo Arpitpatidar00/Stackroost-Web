@@ -15,6 +15,7 @@ import {
 } from '@/lib/routes';
 import { supportLine } from '@/features/marketing/home/copy';
 import { HashScroll } from '@/features/marketing/hash-scroll';
+import { DownloadLink } from '@/components/shared/download-link';
 
 interface DocsTopic {
   id: DocsSection;
@@ -46,9 +47,9 @@ function topics(): DocsTopic[] {
           <p className={text}>Stackroost runs on macOS 11 or later, on {config.supportedMacs}.</p>
           <ol className={cn(list, 'list-decimal')}>
             <li>
-              <a href={config.downloadUrl} className={inline}>
+              <DownloadLink className={inline}>
                 Download Stackroost for macOS
-              </a>
+              </DownloadLink>
               .
             </li>
             <li>Open the download and drag Stackroost to Applications.</li>

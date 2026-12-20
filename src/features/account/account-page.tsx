@@ -21,7 +21,6 @@ import { Card, CardDescription, CardTitle } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
 import { Separator } from '@/components/ui/separator';
 import { ApiError, api, signInPath } from '@/lib/api';
-import { config } from '@/lib/config';
 import { longDate, money } from '@/lib/format';
 import { MODULES, includesModule, unlocksEverything } from '@/lib/modules';
 import { findPrice } from '@/lib/plans';
@@ -38,6 +37,7 @@ import {
   Routes,
   routeTo,
 } from '@/lib/routes';
+import { DownloadLink } from '@/components/shared/download-link';
 
 const errorMessage = (e: unknown) =>
   e instanceof ApiError ? e.message : 'Something went wrong. Please try again.';
@@ -285,10 +285,10 @@ function AccountView({ me }: { me: Me['account'] }) {
             </p>
           </div>
           <Button asChild variant="line" size="pill">
-            <a href={config.downloadUrl}>
+            <DownloadLink>
               <Icon svg={ICONS.download} size={16} />
               Download Stackroost
-            </a>
+            </DownloadLink>
           </Button>
         </section>
       </Container>
