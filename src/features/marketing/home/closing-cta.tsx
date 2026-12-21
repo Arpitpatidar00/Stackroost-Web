@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Routes } from '@/lib/routes';
 import { DownloadLink } from '@/components/shared/download-link';
+import { versionLine } from '@/components/shared/closing-cta';
 
 export function HomeClosingCta() {
   return (
@@ -42,7 +43,7 @@ export function HomeClosingCta() {
             See plans
           </Link>
         </div>
-        <span className="font-mono text-[12px] text-ink-soft">v0.2.0 · macOS 11 or later</span>
+        <span className="font-mono text-[12px] text-ink-soft">{versionLine('macOS 11 or later')}</span>
       </div>
     </section>
   );
