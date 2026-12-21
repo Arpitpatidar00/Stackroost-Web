@@ -16,6 +16,7 @@ import {
 import { supportLine } from '@/features/marketing/home/copy';
 import { HashScroll } from '@/features/marketing/hash-scroll';
 import { DownloadLink } from '@/components/shared/download-link';
+import { InstallCommand } from '@/components/shared/install-command';
 
 interface DocsTopic {
   id: DocsSection;
@@ -45,16 +46,24 @@ function topics(): DocsTopic[] {
       body: (
         <>
           <p className={text}>Stackroost runs on macOS 11 or later, on {config.supportedMacs}.</p>
+          <p className={text}>
+            The quickest way is one Terminal command. It downloads the latest release, checks its
+            signature, installs it in Applications and opens it:
+          </p>
+          <InstallCommand className="self-start" />
+          <p className={text}>Or install it by hand:</p>
           <ol className={cn(list, 'list-decimal')}>
             <li>
-              <DownloadLink className={inline}>
-                Download Stackroost for macOS
-              </DownloadLink>
-              .
+              <DownloadLink className={inline}>Download Stackroost for macOS</DownloadLink>.
             </li>
             <li>Open the download and drag Stackroost to Applications.</li>
             <li>Open it. Stackroost lives in your menu bar.</li>
           </ol>
+          <p className={text}>
+            The first time you open a downloaded copy, macOS may say it can&apos;t verify the
+            developer. Open System Settings → Privacy &amp; Security and click Open Anyway. The
+            Terminal install skips that step.
+          </p>
         </>
       ),
     },
