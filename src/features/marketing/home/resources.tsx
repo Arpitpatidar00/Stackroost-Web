@@ -3,6 +3,7 @@ import { config } from '@/lib/config';
 import { supportLine } from './copy';
 import { DocsSection, HomeSection, Routes, routeTo } from '@/lib/routes';
 import { DownloadLink } from '@/components/shared/download-link';
+import { versionLine } from '@/components/shared/closing-cta';
 
 export function HomeResources() {
   return (
@@ -67,7 +68,7 @@ export function HomeResources() {
             >
               Download for macOS
             </DownloadLink>
-            <span className="font-mono text-[12px] text-[#5A5860]">v0.2.0 · macOS 11+</span>
+            <span className="font-mono text-[12px] text-[#5A5860]">{versionLine('macOS 11+')}</span>
           </div>
         </div>
         <Link

@@ -47,13 +47,26 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Latest app version
+        # The repo variable wins; otherwise the latest published app release, so a deploy after
+        # an app release shows its version. Empty (version hidden) if GitHub can't tell us.
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PINNED: ${{ vars.NEXT_PUBLIC_APP_VERSION }}
+        run: |
+          v="$PINNED"
+          if [ -z "$v" ]; then
+            v=$(gh api repos/Arpitpatidar00/Stackroost/releases/latest --jq .tag_name 2>/dev/null | sed 's/^v//') || v=""
+          fi
+          echo "App version: ${v:-<hidden>}"
+          echo "APP_VERSION=$v" >> "$GITHUB_ENV"
       - name: Build
         run: npm run build
         env:
           # Same origin as the site (worker/index.ts): keeps the session cookie first-party.
           NEXT_PUBLIC_API_URL: ${{ env.SITE }}/api
           NEXT_PUBLIC_DOWNLOAD_URL: ${{ vars.NEXT_PUBLIC_DOWNLOAD_URL }}
-          NEXT_PUBLIC_APP_VERSION: ${{ vars.NEXT_PUBLIC_APP_VERSION }}
+          NEXT_PUBLIC_APP_VERSION: ${{ env.APP_VERSION }}
           NEXT_PUBLIC_COMPANY_NAME: ${{ vars.NEXT_PUBLIC_COMPANY_NAME }}
           NEXT_PUBLIC_SUPPORT_DAYS: ${{ vars.NEXT_PUBLIC_SUPPORT_DAYS }}
           NEXT_PUBLIC_SUPPORT_EMAIL: ${{ vars.NEXT_PUBLIC_SUPPORT_EMAIL }}
