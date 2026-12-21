@@ -1,6 +1,7 @@
 import { macsLine } from './copy';
 import { HomeSection, sectionHref } from '@/lib/routes';
 import { DownloadLink } from '@/components/shared/download-link';
+import { InstallCommand } from '@/components/shared/install-command';
 
 export function HomeHero() {
   return (
@@ -19,9 +20,7 @@ export function HomeHero() {
         id={HomeSection.Download}
         className="mt-2 flex scroll-mt-[96px] flex-wrap items-center justify-center gap-4"
       >
-        <DownloadLink
-          className="inline-flex h-13 items-center gap-2.5 rounded-full bg-foreground px-7 py-0 text-[17px] font-medium text-ink"
-        >
+        <DownloadLink className="inline-flex h-13 items-center gap-2.5 rounded-full bg-foreground px-7 py-0 text-[17px] font-medium text-ink">
           <svg
             width="18"
             height="18"
@@ -42,6 +41,10 @@ export function HomeHero() {
         <a href={sectionHref(HomeSection.Features)} className="text-[17px]">
           See how it works ›
         </a>
+      </div>
+      <div className="flex max-w-full flex-col items-center gap-2">
+        <p className="m-0 text-[14px] text-muted-foreground">Or install from Terminal:</p>
+        <InstallCommand />
       </div>
       <p className="m-0 font-mono text-[12px] text-muted-foreground">
         macOS 11 or later · {macsLine}

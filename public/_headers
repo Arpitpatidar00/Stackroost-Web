@@ -18,3 +18,8 @@
 /connect*
   X-Robots-Tag: noindex, nofollow
   Referrer-Policy: no-referrer
+
+# The Terminal installer: readable in a browser, and a fixed release is picked up quickly.
+/install.sh
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: public, max-age=300

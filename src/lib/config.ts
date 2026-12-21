@@ -1,6 +1,8 @@
 /** Same origin as the production site (functions/api), so the session cookie is first-party. */
 const DEFAULT_API_URL =
-  process.env.NODE_ENV === 'production' ? 'https://stackroost.dpdns.org/api' : 'http://localhost:4000';
+  process.env.NODE_ENV === 'production'
+    ? 'https://stackroost.dpdns.org/api'
+    : 'http://localhost:4000';
 
 function downloadDefault(): string {
   const api = (process.env.NEXT_PUBLIC_API_URL || DEFAULT_API_URL).replace(/\/$/, '');
@@ -9,9 +11,16 @@ function downloadDefault(): string {
     : 'https://github.com/Arpitpatidar00/Stackroost/releases/latest';
 }
 
+function siteDefault(): string {
+  const api = (process.env.NEXT_PUBLIC_API_URL || DEFAULT_API_URL).replace(/\/$/, '');
+  return api.endsWith('/api') ? api.slice(0, -'/api'.length) : 'https://stackroost.dpdns.org';
+}
+
 /** Build-time configuration (NEXT_PUBLIC_* in .env or CI). Unset or empty values fall back or are hidden, never invented. */
 export const config = {
   apiUrl: (process.env.NEXT_PUBLIC_API_URL || DEFAULT_API_URL).replace(/\/$/, ''),
+  /** This site's origin: the API URL without its /api suffix, else production. */
+  siteUrl: siteDefault(),
   /**
    * Download button. Through the site's own /api, /download/macos redirects to the latest
    * release's .dmg (worker/download.ts); without it (plain `next dev`), the releases page.
